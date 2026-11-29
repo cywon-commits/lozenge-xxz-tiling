@@ -16,6 +16,8 @@ def comb(rs, f):
 
 
 def rotor(name, D, h):
+    """tilted-moment (rotor) state; only meaningful for Delta > 1 (field perpendicular to the easy axis)"""
+    if D < 1: return float('nan'), float('nan')
     mL = KT[name]['m']; K = KT[name]['K_raw']; x = abs(D - 1)
     c = min(1.0, mL * h / (2 * x * K + CHI * h * h)); return (mL * c + CHI * h * (1 - c * c)) / mL, 1 - c * c
 
@@ -53,7 +55,7 @@ def main():
                     print(f'   {h:.2f}  {m:.5f}({me*1e5:3.0f})  {rm:.4f}   {(eperp - e)/K:+.3f}({ee/K*1e3:.0f})  {rn:.3f}   {en:.5f}({enr*1e5:.0f})')
                 hm = cross(hs, [m for m, _ in mm])
                 out[f'{name}_{D}_{beta}'] = dict(h=hs, m=mm, eD=eD, E=E, h_minus=hm)
-                print(f'   h_- (99%) = {hm:.4f}   rotor prediction {hminus_pred(name, D):.4f}')
+                if D > 1: print(f'   h_- (99%) = {hm:.4f}   rotor prediction {hminus_pred(name, D):.4f} (with chi h^2),  2xK/m = {2*(D-1)*K/mL:.4f} (work order)')
                 if D < 1:
                     sel = [(h, m * mL, me * mL) for h, (m, me) in zip(hs, mm) if h >= 0.20]
                     if len(sel) >= 3:
@@ -64,7 +66,7 @@ def main():
             b48, b96 = out.get(f'{name}_{D}_48.0', {}).get('h_minus'), out.get(f'{name}_{D}_96.0', {}).get('h_minus')
             if b48 and b96 and b48 == b48 and b96 == b96:
                 h0 = 2 * b96 - b48
-                print(f'   h_- T->0 (linear in T from beta 48, 96) = {h0:.4f}  ratio to rotor {h0/hminus_pred(name, D):.2f}')
+                print(f'   h_- T->0 (linear in T from beta 48, 96) = {h0:.4f}  ratio to rotor {h0/hminus_pred(name, D):.2f}, to 2xK/m {h0/(2*(D-1)*K/mL):.2f}')
                 out[f'{name}_{D}_hminus_T0'] = h0
         # 3/5 -> dice step from E crossing (beta = 48)
         hs = sorted(set(k[3] for k in G if k[0] == '3/5' and k[1] == D and k[2] == 48) & set(k[3] for k in G if k[0] == 'dice' and k[1] == D and k[2] == 48))
