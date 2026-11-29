@@ -1,0 +1,2 @@
+square 16 1.0 48 0.08 3000 40000 1 a3_square_lowh.jsonl
+square 16 1.0 48 0.08 3000 40000 2 a3_square_lowh.jsonl
