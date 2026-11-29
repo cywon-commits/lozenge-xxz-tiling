@@ -51,6 +51,12 @@ def main():
     # Delta = 1: K vs size
     K = collections.defaultdict(list)
     for r in rd('a3_K.jsonl'): K[(r['name'], r['k'])].append(r)
+    hb = collections.defaultdict(list)                          # beta = 120 reruns replace runs with m/m_L < 0.998
+    for r in rd('a3_K_beta120.jsonl'): hb[(r['name'], r['k'])].append(r)
+    for key, rs in hb.items():
+        print(f'  (using beta = {rs[0]["beta"]:.0f} reruns for {key[0]} k={key[1]}; beta = 60: min|m|/mL = '
+              f'{min(abs(r["m"][0]) / r["m_lieb"] for r in K[key]):.4f})')
+        K[key] = rs
     base = {}
     print('\nDelta = 1, beta = 60: K_meas = (e0 - 3 e_par)/2 vs J = m N')
     for n in ['1/11', '1/9']:
