@@ -4,3 +4,4 @@ data/stage3/tilings_small.pkl
 *.log.tmp
 data/stage4/jobs_*.log
 data/stage4/queue.log
+data/stage4/a4_pilot/*.log
