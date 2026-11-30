@@ -5,3 +5,4 @@ data/stage3/tilings_small.pkl
 data/stage4/jobs_*.log
 data/stage4/queue.log
 data/stage4/a4_pilot/*.log
+data/stage4/queue_a6.log
