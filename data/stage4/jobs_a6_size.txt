@@ -1,0 +1,12 @@
+3/5 5 0.8 48 0.08 5000 30000 1 a6_size.jsonl
+3/5 5 0.8 48 0.08 5000 30000 2 a6_size.jsonl
+3/5 5 0.8 48 0.2 5000 30000 1 a6_size.jsonl
+3/5 5 0.8 48 0.2 5000 30000 2 a6_size.jsonl
+3/5 5 0.8 48 0.4 5000 30000 1 a6_size.jsonl
+3/5 5 0.8 48 0.4 5000 30000 2 a6_size.jsonl
+dice 11 0.8 48 0.08 5000 30000 1 a6_size.jsonl
+dice 11 0.8 48 0.08 5000 30000 2 a6_size.jsonl
+dice 11 0.8 48 0.2 5000 30000 1 a6_size.jsonl
+dice 11 0.8 48 0.2 5000 30000 2 a6_size.jsonl
+dice 11 0.8 48 0.4 5000 30000 1 a6_size.jsonl
+dice 11 0.8 48 0.4 5000 30000 2 a6_size.jsonl
