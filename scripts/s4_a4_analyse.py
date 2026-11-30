@@ -1,4 +1,4 @@
-"""A4: field perpendicular to the anisotropy axis (h || x), 3/5 and dice crystals.  Reads data/stage4/a4_hx.jsonl (+ pilot).
+"""A4: field perpendicular to the anisotropy axis (h || x), 3/5 and dice crystals.  Reads data/stage4/a4_hx.jsonl and (A7) a7_hx.jsonl.
  (1) m(h)/m_L vs the rotor formula (c = min(1, m_L h/(2|x|K + chi h^2)), m = m_L c + chi h (1 - c^2), chi = 0.065);
  (2) Z2 proxy n_z^2 = (e_perp - e_D)/K, e_perp = e_D at the highest h;
  (3) h_- = first h with m >= 0.99 m_L (interpolated), at beta = 48 and 96, linear T -> 0 extrapolation (P-f);
@@ -35,7 +35,8 @@ def cross(hs, ys, thr=0.99):
 
 def main():
     G = collections.defaultdict(list)
-    for r in (json.loads(l) for l in open(os.path.join(D4, 'a4_hx.jsonl'))):
+    files = [f for f in ('a4_hx.jsonl', 'a7_hx.jsonl') if os.path.exists(os.path.join(D4, f))]   # A7 adds Delta = 1.02, 1.08, 1.10
+    for r in (json.loads(l) for f in files for l in open(os.path.join(D4, f))):
         G[(r['name'], r['Delta'], r['beta'], round(r['h'], 3))].append(r)
     out = {}
     for D in sorted({k[1] for k in G}):
