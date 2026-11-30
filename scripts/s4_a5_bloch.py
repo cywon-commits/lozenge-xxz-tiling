@@ -1,5 +1,5 @@
 """A5 step 1: Bloch XXZ LSWT energies of all periodic structures (paper I periodic_all.json, cells <= 36, incl. the 4510 hub-free
-ones, and the k1 enumeration candidates data/k1/rank_result.json) at Delta in DELTAS, field along the easy direction
+ones, and the k1 enumeration candidates data/k1/rank_result.json, data/ce/hubfree_lswt.json (4510), data/ce/distinct.json) at Delta in DELTAS, field along the easy direction
 (par branch Delta >= 1, perp branch Delta < 1).  Resumable; one JSON line per structure in data/stage4/a5_bloch_nk<nk>.jsonl.
 usage: python scripts/s4_a5_bloch.py [nk] [workers] [only_keys_file]"""
 import os, sys, json, multiprocessing as mp
@@ -16,6 +16,10 @@ def items():
     for i, r in enumerate(A): yield f'P{i}', 'periodic_all', r
     K = json.load(open(BX.REPO + '/data/k1/rank_result.json'))['candidates']
     for i, r in enumerate(K): yield f'K{i}', 'k1', r
+    H = json.load(open(BX.REPO + '/data/ce/hubfree_lswt.json'))            # the 4510 hub-free structures of paper I
+    for i, r in enumerate(H): yield f'H{i}', 'hubfree4510', r
+    Dd = json.load(open(BX.REPO + '/data/ce/distinct.json'))               # all distinct structures, cells <= 36 (incl. hubs)
+    for i, r in enumerate(Dd): yield f'D{i}', 'distinct36', r
 
 
 def work(arg):
