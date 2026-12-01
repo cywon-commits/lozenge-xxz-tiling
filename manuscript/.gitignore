@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*Notes.bib
+*.fls
+*.fdb_latexmk
+*.synctex.gz

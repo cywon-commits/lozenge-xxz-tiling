@@ -1,0 +1,622 @@
+\documentclass[prb,twocolumn,amsmath,amssymb,floatfix,longbibliography,superscriptaddress]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\graphicspath{{../figures/}}
+
+% ---- symbols (one place) ----
+\newcommand{\hmin}{h_{-}}
+\newcommand{\Md}{M_{\rm dice}}
+\newcommand{\epar}{e_{\parallel}}
+\newcommand{\eperp}{e_{\perp}}
+\newcommand{\Stot}{S_{\rm tot}}
+\newcommand{\mL}{m_{L}}
+
+\begin{document}
+
+\title{Field direction decides the fate of quantum-selected plateaus in XXZ antiferromagnets on lozenge tilings}
+
+\author{Suhwan Yoo}
+\author{Jeehoon Choi}
+\author{Chaeyeon Kim}
+\author{Hee Young Kwon}
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+Lozenge tilings of the dice lattice are classically degenerate ground states of the Heisenberg antiferromagnet, and quantum zero-point energy selects among them a staircase of ferrimagnetic crystals with plateaus at fixed sublattice imbalance.
+We ask what an exchange anisotropy $\Delta\neq1$ does to this staircase and find that the answer is set by the direction of the field relative to the anisotropy axis.
+To first order in $x=\Delta-1$, the anisotropy splits each Lieb multiplet as $xNK(1-S_z^2/M^2)$, where $K$ is the difference between transverse and longitudinal bond correlations of the isotropic ground state.
+The resulting rotor, with the transverse susceptibility of the N\'eel background, accounts for all four field-anisotropy geometries in stochastic-series-expansion quantum Monte Carlo of $S=1/2$ tilings.
+A field along the easy direction keeps every plateau and shifts each step by $x$ times the change of the bond correlation along the moment per unit moment.
+A field along a hard direction opens a plateau only above a threshold that grows as $|x|K/m$, so the dilute low-field crystals disappear first and the first step rises as $\sqrt{|x|}$.
+A field perpendicular to the anisotropy axis leaves no conserved spin, and exact plateaus become quasi-plateaus whose small deficit comes from zero-point magnon pairs and crosses over from $x^2/h$ to linear in $x$.
+The field angle is thus a control parameter that turns the quantum selection on and off crystal by crystal.
+\end{abstract}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+When a classical spin model has a degenerate manifold of ground states, quantum or thermal fluctuations usually decide which of them is realized~\cite{Villain1980,Henley1989,Henley2006}.
+A recurring question about such order by disorder is how robust the selection is: a perturbation that breaks a symmetry of the Hamiltonian competes with an energy scale that is itself only a fluctuation correction, and it can either fine-tune or erase the selected state.
+
+Lozenge tilings of the dice lattice offer a clean setting for this question.
+Every tiling is a bipartite graph with $2N$ bonds on $N$ sites, and the coordination numbers $z_i$ vary from site to site while their sublattice sums are equal.
+For the classical Heisenberg antiferromagnet every tiling has the same N\'eel energy, but the sublattice imbalance $N_A-N_B$ differs.
+By the Lieb theorem~\cite{LiebMattis1962,Lieb1989} each $S=1/2$ tiling then carries a ground-state spin $M=|N_A-N_B|/2$.
+In a magnetic field, zero-point energy and Zeeman energy compete, and quantum Monte Carlo (QMC) shows a staircase of ferrimagnetic crystals with plateaus at fixed $M$~\cite{PaperI}.
+The staircase has no classical counterpart.
+Related quantum antiferromagnets on dice-derived and quasiperiodic networks were studied by Jagannathan, Wessel, and co-workers~\cite{Wessel2003,Jagannathan2006,Szallas2009,Jagannathan2012,Jagannathan2013}, with balanced sublattices and without a field.
+
+Real magnets are rarely isotropic.
+An exchange anisotropy $\Delta\neq1$ reduces the spin-rotation symmetry to $U(1)\rtimes Z_2$, and the field direction then becomes a second variable.
+Three outcomes are conceivable for each step of the staircase: it may shift, a plateau may disappear, or a new one may appear.
+In addition, a plateau requires a conserved spin component along the field, which survives only for special field directions.
+These questions have not been addressed for any quantum-selected staircase.
+Magnetization plateaus in anisotropic frustrated magnets are usually discussed for a fixed lattice~\cite{Honecker2004}, where the plateau state is chosen by the Hamiltonian rather than by zero-point energy.
+
+In this paper we show that a single effective rotor answers all of them, and that its outcome is decided by whether the field points along an easy or a hard direction of the anisotropy.
+The rotor follows from one first-order identity: inside a Lieb multiplet the anisotropy acts as $xNK(1-S_z^2/M^2)$, with $K=\eperp-\epar$ the difference of transverse and longitudinal bond correlations of the isotropic ground state.
+Two numbers per crystal, the moment per site $m$ and $K$, then fix the response.
+A field along the easy direction keeps the staircase and shifts its steps linearly in $x$.
+A field along a hard direction opens each plateau only above a threshold $\hmin\simeq2|x|K/m$, so the dilute crystals with small $m$ vanish first.
+A field perpendicular to the anisotropy axis leaves no conserved spin and turns plateaus into quasi-plateaus.
+Stochastic-series-expansion (SSE) QMC confirms each prediction, including the curvature from the transverse susceptibility of the N\'eel background that controls the threshold near the closing of a plateau window.
+
+Section~\ref{sec:model} defines the model, the tilings, and the symmetry of each field geometry.
+Section~\ref{sec:rotor} derives the effective rotor and its predictions.
+Section~\ref{sec:methods} describes the numerical methods.
+Section~\ref{sec:results} compares the predictions with QMC and spin-wave calculations for the four geometries.
+Section~\ref{sec:discussion} discusses the mechanism, experimental signatures, and the range of validity, and Sec.~\ref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Model, tilings, and symmetry}\label{sec:model}
+
+\subsection{Hamiltonian and tilings}
+
+We study the $S=1/2$ XXZ antiferromagnet
+\begin{equation}
+H=J\sum_{\langle ij\rangle}\left(S_i^xS_j^x+S_i^yS_j^y+\Delta S_i^zS_j^z\right)-\mathbf{h}\cdot\sum_iS_i ,
+\label{eq:H}
+\end{equation}
+with $J>0$ on the bonds of a lozenge tiling of the dice lattice.
+We set $J=1$ and write $x=\Delta-1$; $x>0$ is easy-axis anisotropy and $x<0$ easy-plane anisotropy.
+The field $\mathbf{h}$ lies in the $xz$ plane at angle $\theta_h$ from the anisotropy axis $z$, and the factor $g\mu_B$ is absorbed into $h$.
+
+A lozenge tiling is a bipartite graph in which every site has coordination $z_i\in\{3,4,5,6,\dots\}$, the total number of bonds is $2N$, and $\sum_{i\in A}z_i=\sum_{i\in B}z_i$.
+Figure~\ref{fig:overview}(a) shows the five tilings that recur below.
+The square tiling has $z=4$ everywhere and balanced sublattices.
+The dice lattice has $z=3$ and $z=6$ sites in the ratio $2:1$ and the largest imbalance, $M_{\rm dice}=N/6$.
+Between them lie periodic crystals labeled by $M/\Md$, such as 1/3, 1/2, and 3/5.
+The 3/5 crystal is the most strongly imbalanced tiling without $z\ge6$ sites~\cite{PaperI}.
+We write $m=M/N$ for the moment per site; $m=0$, $1/18$, $1/12$, $1/10$, and $1/6$ for the five tilings of Fig.~\ref{fig:overview}(a).
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig1_overview.pdf}
+\caption{The same crystal responds in four different ways depending on the field direction relative to the anisotropy axis.
+(a) Reference lozenge tilings of the dice lattice, with sites shaded by coordination $z$: square ($M=0$), the 1/2, 1/3, and 3/5 crystals, and dice ($M/\Md=1$).
+(b) Magnetization staircase of the isotropic model ($\Delta=1$) from the QMC lower hull of Ref.~\cite{PaperI}; the 1/2 crystal lies just above this hull.
+(c) The 3/5 crystal's own magnetization $m/\mL$ at $|x|=0.05$ in the four geometries (QMC, $\beta=48$).
+Field along the easy axis ($\Delta>1$, $\mathbf{h}\parallel z$): exact plateau.
+Field along a hard direction ($\Delta<1$, $\mathbf{h}\parallel z$; $\Delta>1$, $\mathbf{h}\perp z$): the moment is tilted below a threshold; lines are the rotor of Sec.~\ref{sec:rotor}.
+Field in the easy plane ($\Delta<1$, $\mathbf{h}\perp z$): quasi-plateau with a small deficit $\propto1/h$ (inset).}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{\texorpdfstring{Zero-point selection at $\Delta=1$}{Zero-point selection at Delta=1}}
+
+The classical N\'eel energy $-2JS^2N$ is the same for every tiling, so the classical model has no preference.
+Quantum fluctuations lift this degeneracy at order $S$.
+Per site, the zero-point energy is a convex function of $z$, so tilings with extreme coordinations gain over uniform ones~\cite{PaperI}.
+In a field, a tiling with spin $M$ gains Zeeman energy $-hM$, and the lowest energy per site $e_T-m_Th$ among all tilings defines a lower convex hull in the $(m,e)$ plane.
+Its vertices are the plateaus and its slopes the step fields.
+Figure~\ref{fig:overview}(b) shows the resulting staircase: a dense sequence of dilute crystals at low field, a plateau of the 1/3 crystal, the widest plateau at 3/5, and dice above $h\approx0.27J$.
+This staircase is the reference for everything that follows.
+
+\subsection{Symmetry and the four geometries}\label{sec:symmetry}
+
+At $h=0$ the spin symmetry of Eq.~\eqref{eq:H} with $\Delta\neq1$ is $O(2)\times Z_2^T$, generated by rotations $R_z(\phi)$, the $\pi$ rotation $C_{2x}$, and time reversal $\Theta$.
+The field leaves the subgroups listed in Table~\ref{tab:symmetry}.
+Two consequences fix the structure of the paper.
+
+First, an exact plateau, $dm/dh=0$, requires that the spin component along the field be conserved.
+This happens only for $\mathbf{h}\parallel z$ or $\Delta=1$.
+For $\mathbf{h}\perp z$ at $\Delta\neq1$ no spin component commutes with $H$, and plateaus can at most be quasi-plateaus.
+
+Second, within each tiling the ground state of every $S^z$ sector is unique and has the Marshall sign for any $\Delta$, because after a sublattice rotation all off-diagonal elements are nonpositive.
+Which sector wins is fixed by Lieb--Mattis only at $\Delta=1$; for $\Delta\neq1$ it follows from the rotor of Sec.~\ref{sec:rotor}.
+
+Combining the anisotropy sign with the field direction gives four geometries [Fig.~\ref{fig:overview}(c)].
+The field is along an \emph{easy} direction for $\Delta>1$, $\mathbf{h}\parallel z$ and for $\Delta<1$, $\mathbf{h}\perp z$.
+It is along a \emph{hard} direction for $\Delta<1$, $\mathbf{h}\parallel z$ and for $\Delta>1$, $\mathbf{h}\perp z$.
+Independently, $\mathbf{h}\parallel z$ conserves $S^z_{\rm tot}$ and $\mathbf{h}\perp z$ does not.
+
+\begin{table}[b]
+\caption{Spin symmetry left by the field for $\Delta\neq1$, the conserved quantity, and the director component $\mathbf{n}$ (moment direction of a crystal) that breaks it: $U(1)$ for $\mathbf{h}\parallel z$, $Z_2$ for $\mathbf{h}\parallel x$; at other angles only a crossover remains.}
+\label{tab:symmetry}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Field & Symmetry & Conserved & Broken by \\
+\hline
+$\mathbf{h}\parallel z$ & $U(1)_z\rtimes\{1,\Theta C_{2x}\}$ & $S^z_{\rm tot}$ & $n_\perp\neq0$ \\
+$\mathbf{h}\parallel x$ & $\{1,C_{2x},\Theta C_{2y},\Theta C_{2z}\}$ & --- & $n_z\neq0$ \\
+other $\theta_h$ & $\{1,\Theta C_{2y}\}$ & --- & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+% =====================================================================
+\section{Effective rotor}\label{sec:rotor}
+
+\subsection{Multiplet splitting}\label{sec:split}
+
+Write the anisotropy as a perturbation $V=xJ\sum_{\langle ij\rangle}S_i^zS_j^z$ of the isotropic Hamiltonian.
+For a ferrimagnetic crystal whose moment points along a unit vector $\mathbf{n}$, the isotropic ground state has two independent bond correlations per site, the longitudinal $\epar$ (components along $\mathbf{n}$) and the transverse $\eperp$ (each component perpendicular to $\mathbf{n}$).
+Their sum is the energy per site, $\epar+2\eperp=e_0$.
+We define
+\begin{equation}
+K=\eperp-\epar>0 ,
+\label{eq:K}
+\end{equation}
+which measures how much stronger the correlations are along the order than across it.
+For a classical N\'eel state $\epar=-2JS^2$ and $\eperp=0$, so $K=2JS^2=J/2$; quantum fluctuations make the correlations more isotropic and reduce $K$.
+
+$V$ is the sum of a rank-0 and a rank-2 spherical tensor.
+Inside the Lieb multiplet of total spin $M$, the Wigner--Eckart theorem makes the rank-2 part proportional to $3S_z^2-M(M+1)$.
+Fixing the constant by the expectation value $N\epar$ in the state $S_z=M$ gives, for large $M$,
+\begin{equation}
+E(S_z)-E(M)=xNK\left(1-\frac{S_z^2}{M^2}\right) .
+\label{eq:split}
+\end{equation}
+The splitting is proportional to $N$ and not to $M$: a small net moment still drags the whole N\'eel order with it.
+For $x>0$ the ground state has $|S_z|=M$; for $x<0$ it has $S_z=0$.
+Exact diagonalization of tilings with 12--24 sites confirms the parabolic form of Eq.~\eqref{eq:split} to a residual of $10^{-12}$ at first order in $x$ (Appendix~\ref{app:numerics}).
+The Hellmann--Feynman derivative $de/d\Delta$ is $\epar$ for $\Delta\to1^+$ and $\eperp$ for $\Delta\to1^-$; the energy has a kink of size $K$ at $\Delta=1$, which is the origin of every asymmetry between easy-axis and easy-plane anisotropy below.
+
+$K$ is a property of the isotropic ground state.
+We obtained it from the bond correlations of the $\Delta=1$ QMC data of Ref.~\cite{PaperI} (Table~\ref{tab:K}).
+It grows almost linearly with the moment, $K\approx0.108J+0.77Jm$: crystals with larger moments are more classical.
+
+\begin{table}[b]
+\caption{Moment per site $m$ and anisotropy stiffness $K=\eperp-\epar$ (from $\Delta=1$ QMC, finite cells of $N=384$--$1296$ sites), and the anisotropy $x_c=m^2/(8\chi K)$ at which the plateau window closes for a field along a hard direction ($\chi=0.065/J$).}
+\label{tab:K}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Tiling & \multicolumn{1}{c}{$m$} & \multicolumn{1}{c}{$K$ ($J$)} & \multicolumn{1}{c}{$x_c$} \\
+\hline
+square & 0 & 0.089 & \multicolumn{1}{c}{---} \\
+1/11 & 0.0152 & 0.107 & 0.0042 \\
+1/5 & 0.0333 & 0.131 & 0.016 \\
+1/3 & 0.0556 & 0.153 & 0.039 \\
+1/2 & 0.0833 & 0.174 & 0.077 \\
+3/5 & 0.1 & 0.186 & 0.104 \\
+dice & 0.1667 & 0.235 & 0.228 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Rotor energy}
+
+Inside the multiplet the Zeeman term is $-\mathbf{h}\cdot\mathbf{S}$, so the low-energy problem is that of one large spin, a Lipkin--Meshkov--Glick model~\cite{Lipkin1965},
+\begin{equation}
+H_{\rm rot}=-\mathbf{h}\cdot\mathbf{S}-x\frac{NK}{M^2}S_z^2 .
+\label{eq:LMG}
+\end{equation}
+A field with a component perpendicular to $\mathbf{n}$ also cants the two sublattices against each other and gains $\tfrac12\chi h_\perp^2$, where $\chi$ is the transverse susceptibility of the N\'eel background.
+Treating $\mathbf{n}$ classically, the energy per site of tiling $T$ is
+\begin{equation}
+\begin{split}
+g_T(\mathbf{n})={}&e_T+x\eperp-xKn_z^2-mh\,(\mathbf{n}\cdot\hat{\mathbf{h}})\\
+&-\tfrac12\chi h^2\left[1-(\mathbf{n}\cdot\hat{\mathbf{h}})^2\right],
+\end{split}
+\label{eq:g}
+\end{equation}
+where $e_T$ is the isotropic energy.
+We use the square-tiling value $\chi=0.065/J$~\cite{PaperI} for all crystals; at $x\to0$ Eq.~\eqref{eq:g} reduces to the hull construction of Sec.~\ref{sec:model}.
+For each tiling we minimize over $\mathbf{n}$, and the lowest $g_T$ selects the tiling.
+
+\subsection{Field along the easy direction}\label{sec:easy}
+
+If the field points along an easy direction, $\mathbf{n}\parallel\hat{\mathbf{h}}$ and Eq.~\eqref{eq:g} is linear in $x$: $g_T=e_T+x\,e_{d,T}-m_Th$, where $e_d$ is the bond correlation along the moment ($e_d=\epar$ for $\Delta>1$, $\mathbf{h}\parallel z$).
+The step between two crystals moves by
+\begin{equation}
+\delta h=x\,\frac{\Delta e_d}{\Delta m} .
+\label{eq:shift}
+\end{equation}
+The same expression holds above the threshold of a hard-direction field, where the moment is again parallel to $\mathbf{h}$.
+Hence Eq.~\eqref{eq:shift} is one rule for all geometries in which the moment lies along the field, with $e_d=\epar$ when the moment lies along the anisotropy axis and $e_d=\eperp$ when it lies perpendicular to it.
+
+Because $\epar+2\eperp=e_0$ for every tiling, and $\Delta e_0/\Delta m=h$ at a step, the two slopes $s_\parallel=\Delta\epar/\Delta m$ and $s_\perp=\Delta\eperp/\Delta m$ are not independent:
+\begin{equation}
+s_\parallel=\frac{h}{3}-\frac{2}{3}\frac{\Delta K}{\Delta m},\qquad
+s_\perp=\frac{h}{3}+\frac{1}{3}\frac{\Delta K}{\Delta m},\qquad
+s_\parallel+2s_\perp=h .
+\label{eq:sumrule}
+\end{equation}
+Since $K$ grows with $m$, $s_\parallel<s_\perp$.
+For an easy-direction field ($x>0$ with $s_\parallel$, or $x<0$ with $s_\perp$) the upper steps move down: easy-axis and easy-plane anisotropy both help the crystals with larger moments.
+Inside the multiplet nothing else happens, because $S_z=M$ remains the ground state for $x>0$ and the plateau remains exact.
+
+\subsection{Field along a hard direction}\label{sec:hard}
+
+If the field points along a hard direction, the anisotropy pulls the moment away from the field.
+With $c=\mathbf{n}\cdot\hat{\mathbf{h}}$, Eq.~\eqref{eq:g} is quadratic in $c$, and minimization gives
+\begin{equation}
+c=\min\!\left[1,\frac{mh}{2|x|K+\chi h^2}\right],\qquad
+\frac{m(h)}{m}=c+\frac{\chi h}{m}\left(1-c^2\right) .
+\label{eq:c}
+\end{equation}
+The moment is tilted ($c<1$) below a threshold and above an upper bound,
+\begin{equation}
+h_\pm=\frac{m\pm\sqrt{m^2-8\chi|x|K}}{2\chi},
+\label{eq:hpm}
+\end{equation}
+and the plateau ($c=1$) exists only in the window $\hmin\le h\le h_{+}$.
+For small $|x|$, $\hmin\simeq2|x|K/m$: the anisotropy energy scales with $N$ while the Zeeman torque scales with $M=mN$.
+The window closes at
+\begin{equation}
+x_c=\frac{m^2}{8\chi K},
+\label{eq:xc}
+\end{equation}
+which grows as $m^2$ (Table~\ref{tab:K}).
+Dilute crystals therefore lose their plateaus first.
+Near $x_c$ the $\chi h^2$ term makes $\hmin$ much larger than the linear estimate $2|x|K/m$, and above $h=m/(2\chi)$ a tilt increases the magnetization beyond $m$.
+
+The two hard-direction geometries differ by symmetry.
+For $\Delta<1$, $\mathbf{h}\parallel z$, the tilted state breaks $U(1)$ and $S^z$ rises in unit steps toward $M$; in the thermodynamic limit this is the continuous ramp of Eq.~\eqref{eq:c}.
+For $\Delta>1$, $\mathbf{h}\perp z$, the tilted state breaks the $Z_2$ symmetry $n_z\to-n_z$ of Table~\ref{tab:symmetry}, and $\hmin$ is an Ising transition.
+At this transition the uniform mode of the rotor softens as $\omega_0=\sqrt{h(h-\hmin)}$, and the order parameter is $n_z^2=1-c^2$.
+
+The selection between tilings also changes.
+Below $\hmin$ the gain of a crystal is quadratic in $h$, $m^2h^2/(4|x|K)$ per site, so the first field at which any crystal beats the square tiling grows as $\sqrt{|x|}$.
+The gain per unit moment is proportional to $m$, while the cost of a dilute defect pair is fixed, so a hard-direction field disfavors dilute crystals.
+
+\subsection{Field perpendicular to the anisotropy axis}\label{sec:quasi}
+
+For $\mathbf{h}\perp z$ no spin component is conserved.
+Quantizing along the field ($z'\parallel\mathbf{h}$), Eq.~\eqref{eq:H} becomes
+\begin{equation}
+\begin{split}
+H={}&\sum_{\langle ij\rangle}\Big[S_i^{z'}S_j^{z'}+\frac{1+\Delta}{4}\left(S_i^+S_j^-+{\rm h.c.}\right)\\
+&+\frac{\Delta-1}{4}\left(S_i^+S_j^++{\rm h.c.}\right)\Big]-h\sum_iS_i^{z'} .
+\end{split}
+\label{eq:Hrot}
+\end{equation}
+The last bond term changes $S^{z'}_{\rm tot}$ by $\pm2$.
+In spin-wave language it creates pairs of magnons of the same kind.
+Pairs of acoustic (type-B~\cite{Watanabe2012}) magnons, which lower the moment and cost about $2h$, reduce the magnetization; pairs of optical magnons, which raise it and cost about $2(h_2-h)$, increase it.
+Here $h_2$ is the upper end of the crystal's own plateau.
+At second order in $x$ the deficit per site is
+\begin{equation}
+\mL-m\simeq\left(\frac{x}{4}\right)^2\left[F_{\rm ac}(h)-F_{\rm op}(h)\right],
+\label{eq:deficit}
+\end{equation}
+with $F_{\rm ac}\propto1/h$ and $F_{\rm op}\propto1/(h_2-h)$.
+The $1/h$ follows from the quadratic dispersion of the acoustic branch and the constant density of states in two dimensions.
+The deficit therefore changes sign near the middle of the plateau, where the two channels balance.
+
+Second-order perturbation theory fails when the anisotropy gap of the acoustic mode, $h_0=2|x|K/m$, exceeds $h$.
+The acoustic energy becomes $\omega=\sqrt{\varepsilon(\varepsilon+h_0)}$ and the zero-point contribution saturates.
+The deficit then crosses over from $x^2/h$ (for $h\gg h_0$) to a linear dependence on $x$ (for $h\ll h_0$).
+The simplest form with both limits is
+\begin{equation}
+\mL-m\simeq\frac{A\,x^2}{x+x_1(h)},\qquad x_1(h)=\frac{hm}{2K},
+\label{eq:crossover}
+\end{equation}
+where $x_1$ marks $h_0=h$.
+In a window that straddles $x\approx x_1$, the deficit mimics a power law with an apparent exponent between 1 and 2.
+
+% =====================================================================
+\section{Methods}\label{sec:methods}
+
+\paragraph*{QMC for $\mathbf{h}\parallel z$.}
+We used SSE with directed loops~\cite{Sandvik1999,Syljuasen2002} and heat-bath loop exits.
+The bond vertex weights include the anisotropy $\Delta$ in the diagonal part, and a global spin flip restores ergodicity at $h=0$.
+We measured the total energy, its $zz$ and $xy$ bond parts, and $\langle S^z_{\rm tot}\rangle$.
+
+\paragraph*{QMC for $\mathbf{h}\perp z$.}
+In the frame of Eq.~\eqref{eq:Hrot} the pair term has no definite sign.
+A $\pi$ rotation about $z'$ on one sublattice makes the hopping term nonpositive and reverses the sign of the pair term.
+For $\Delta>1$ this already makes all off-diagonal matrix elements nonpositive.
+For $\Delta<1$ a further uniform rotation by $\pi/2$ about $z'$ reverses the pair term again without affecting the hopping term.
+The transverse-field problem is therefore free of the sign problem for every $\Delta$ (Appendix~\ref{app:sign}).
+We implemented both the hopping and the pair vertices in the directed-loop SSE and checked energies, magnetization, and $\partial E/\partial\Delta$ against exact diagonalization of three 6- and 12-site clusters at 18 parameter sets; all deviations were within $2.5\sigma$.
+The derivative $e_D=\partial e/\partial\Delta$, obtained by counting hopping and pair vertices, gives the $Z_2$ order parameter of Sec.~\ref{sec:hard} as $n_z^2=(\eperp-e_D)/K$.
+
+\paragraph*{Simulation parameters.}
+Cells contained $N=320$--$1296$ sites with periodic boundary conditions.
+Most runs used $\beta=48/J$ with $5000$ thermalization and $30000$ measurement sweeps; thresholds were extrapolated to $T=0$ from $\beta=48$ and $96$.
+Error bars are one standard deviation from binning over independent seeds.
+Details are collected in Appendix~\ref{app:numerics}.
+
+\paragraph*{Spin waves.}
+For the hull at all $\Delta$ we used linear spin-wave theory (LSWT) for the XXZ model on all 32641 periodic tilings of Ref.~\cite{PaperI} with Bloch boundary conditions, diagonalized by the Colpa method~\cite{Colpa1978}.
+LSWT does not give $K$: its order-$S$ correction is larger than the classical value $2S^2$ and reverses the sign of $K$ for $S=1/2$.
+We therefore use LSWT only to compare tilings at the same $\Delta$ and field direction, where the ordering is reliable, and take $K$ from QMC.
+
+\paragraph*{Use of AI tools.}
+Numerical codes and figure scripts were written with the assistance of Claude (Anthropic); every code was verified against exact diagonalization or published values, and all results were checked by the authors.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Field along the anisotropy axis: easy versus hard}\label{sec:res_z}
+
+Figure~\ref{fig:sequence} compares the lowest structure as a function of $h\parallel z$ on both sides of $\Delta=1$.
+For $\Delta>1$ the field is along the easy axis.
+The hull of the QMC energies of twelve crystals keeps the dilute crystals (1/11 to 1/4), the 1/3 plateau, the 3/5 plateau, and dice at every $\Delta$ up to $1.25$; the steps move but none disappears.
+For $\Delta<1$ the field is along the hard axis.
+Already at $\Delta=0.99$ the dilute crystals are squeezed into a narrow, nearly degenerate window.
+For $\Delta\le0.97$ the square tiling passes directly to the 3/5 crystal.
+The first field that leaves the square state grows as $\sqrt{|x|}$ for the hard-axis field, as predicted in Sec.~\ref{sec:hard}, while it stays near $0.03$--$0.05J$ for the easy-axis field [Fig.~\ref{fig:sequence}(b)].
+
+\begin{figure*}[t]
+\includegraphics[width=0.92\textwidth]{fig2_field_direction_sequence.pdf}
+\caption{A field along the easy axis keeps the staircase, and a field along the hard axis removes its dilute steps.
+(a) Lowest structure versus $h\parallel z$ (QMC). $\Delta>1$: lower hull of $e_0=E+h|m|$ for twelve crystals ($N=576$--$1296$, $\beta=24$, $36$); hatched, the 1/2 crystal at $\Delta=1.25$, whose hull membership is uncertain. $\Delta=1$: Ref.~\cite{PaperI}. $\Delta<1$: energy crossings of seven crystals ($N=384$--$1296$, $\beta=48$, $96$).
+(b) First field leaving the square state. Circles, hard-axis field ($\Delta\le1$), with the fit $0.035+0.93\sqrt{|x|}$; triangles, easy-axis field ($\Delta>1$).}
+\label{fig:sequence}
+\end{figure*}
+
+The 3/5 plateau survives on both sides, and its upper step obeys Eq.~\eqref{eq:shift}.
+Figure~\ref{fig:stepshift} collects the 3/5$\to$dice step in all geometries in which the moment lies along the field.
+When the moment lies along the anisotropy axis ($\Delta>1$ with $\mathbf{h}\parallel z$, and $\Delta<1$ with $\mathbf{h}\parallel z$ above $\hmin$) the step follows one line of slope $s_\parallel=-0.40$.
+When it lies perpendicular to the axis ($\mathbf{h}\perp z$ on either side) the step follows a line of slope $s_\perp=+0.33$.
+Within the linear regime ($|x|\le0.05$) the measured steps lie within 1\% of the lines, and the two slopes satisfy the sum rule of Eq.~\eqref{eq:sumrule} with the step field $h\approx0.26J$.
+For $\Delta\ge1.10$ the easy-axis step bends away from the line because $\epar$ itself leaves the linear regime.
+This crossover of $\epar(\Delta)$ from linear to $\sqrt{x}$ occurs at $\sqrt{x^*}\approx5m$ for all twelve crystals (Appendix~\ref{app:numerics}).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig3_step_shift_rule.pdf}
+\caption{The bond correlation along the moment alone sets the step shift in every geometry.
+The 3/5$\to$dice step field versus $x$. Lines: Eq.~\eqref{eq:shift}, $h=h_1+x\,s$, with $h_1=0.261J$ and $s_\parallel=-0.40$ (moment along the anisotropy axis) or $s_\perp=+0.33$ (moment perpendicular to it).
+Circles: $\Delta<1$, $\mathbf{h}\parallel z$; triangles: $\Delta>1$, $\mathbf{h}\parallel z$ (upper end of the 3/5 hull window); squares: $\mathbf{h}\perp z$.
+The points at $\Delta=1.10$ and $1.25$ leave the linear regime of $\epar(\Delta)$.}
+\label{fig:stepshift}
+\end{figure}
+
+QMC covers a dozen crystals and $|x|\le0.25$.
+To check that no other tiling enters the hull for a field along the easy direction, we computed the LSWT hull of all 32641 tilings for $\Delta=0$ to $4$ (Fig.~\ref{fig:hull}).
+The skeleton square, 1/3, 3/5, dice is on the hull at every $\Delta$, and the 3/5 crystal remains the deepest vertex, its depth decreasing from $2.4\times10^{-3}J$ at $\Delta=1$ to $0.6\times10^{-3}J$ at $\Delta=0$.
+The 1/7 and 1/4 crystals leave the hull away from $\Delta=1$.
+One tiling outside the reference set, with $M/\Md=3/7$, appears as a shallow vertex for $\Delta\ge0.9$.
+Its coordination statistics are exactly those of a mixture of the 1/3 and 3/5 crystals with site fraction $0.643$, so its depth measures the interface energy between them, which is zero within our resolution.
+We therefore do not count it as a new plateau.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig4_hull_skeleton.pdf}
+\caption{The hull skeleton survives anisotropy for a field along the easy direction.
+Depth of each hull vertex below the chord of its neighbors (LSWT, 32641 tilings, $24\times24$ Bloch momenta near the hull), for $\Delta<1$ with the field in the easy plane and $\Delta>1$ with the field along the easy axis. Square and dice are endpoints. The 3/7 vertex is a 1/3--3/5 compositional mixture.}
+\label{fig:hull}
+\end{figure}
+
+\subsection{Field along a hard direction: rotor threshold}\label{sec:res_hard}
+
+Figure~\ref{fig:hard}(a) shows the 3/5 crystal for a hard-axis field at three values of $\Delta<1$ and for a hard-plane field at $\Delta=1.05$.
+In both geometries the magnetization rises linearly from zero and reaches $\mL$ at a threshold.
+The rotor of Eq.~\eqref{eq:c} reproduces the whole curve with no adjustable parameter, and the two geometries at the same $|x|$ fall on one curve, as the symmetry-independent form of Eq.~\eqref{eq:g} requires.
+
+For $\Delta>1$, $\mathbf{h}\perp z$, the threshold is a $Z_2$ transition.
+The order parameter $n_z^2=(\eperp-e_D)/K$ follows $1-c^2$ of the rotor for both 3/5 and dice [Fig.~\ref{fig:hard}(b)], with deviations of $0.02$--$0.04$ that grow to $0.05$--$0.08$ just below $\hmin$, where finite temperature rounds the transition.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig5_hard_direction.pdf}
+\caption{For a field along a hard direction the plateau opens at the rotor threshold $\hmin$.
+(a) $m/\mL$ of the 3/5 crystal for $\mathbf{h}\parallel z$ at $\Delta=0.99$, $0.97$, $0.95$ (filled, $N=980$) and for $\mathbf{h}\perp z$ at $\Delta=1.05$ (open squares, $N=500$), $\beta=48$. Lines: Eq.~\eqref{eq:c}.
+(b) $Z_2$ order parameter $n_z^2=(\eperp-e_D)/K$ at $\Delta=1.05$, $\mathbf{h}\perp z$; lines, $1-c^2$; dotted, $\hmin$ ($T\to0$).
+(c) QMC threshold ($m=0.99\,\mL$, extrapolated to $T\to0$) against the same point of the rotor. Filled: $\mathbf{h}\parallel z$, $\Delta=0.95$--$0.99$; open: $\mathbf{h}\perp z$, $\Delta=1.02$--$1.10$. Band: $\pm10\%$.}
+\label{fig:hard}
+\end{figure*}
+
+Figure~\ref{fig:hard}(c) compares the thresholds of four crystals at seven anisotropies with the rotor.
+All seventeen thresholds lie within 12\% of the rotor and eleven within 5\%. The larger deviations occur at small $|x|$ ($\Delta=0.97$--$0.99$ and $1.02$), where $\hmin\lesssim0.1J$ and the finite-temperature shift of the threshold is largest.
+The decisive points are those of the 3/5 crystal at $\Delta=1.08$ and $1.10$, close to its $x_c=0.104$.
+There the measured threshold is $1.35$--$1.45$ times the linear estimate $2|x|K/m$ and agrees with Eq.~\eqref{eq:hpm} to within 4\%.
+The transverse susceptibility of the N\'eel background is thus required to describe the threshold.
+Fitting $K$ to the tilted part of the curves with $\chi$ fixed returns the $\Delta=1$ value of Table~\ref{tab:K} to within $1.4\%$, so the first-order rotor holds up to $|x|=0.10$ without corrections to $K$.
+At $\Delta=1.10$ and $h\ge0.70J$ the 3/5 magnetization exceeds $\mL$ by up to 1\%, the rounded onset of the tilt above $h=m/(2\chi)$ predicted at the upper end of the window.
+
+\subsection{Field perpendicular to the anisotropy axis: quasi-plateaus}\label{sec:res_quasi}
+
+For $\Delta<1$ and $\mathbf{h}\perp z$ the field lies in the easy plane, the moment follows the field, and the plateau persists, but only as a quasi-plateau.
+At $\Delta=0.95$ the deficit $\mL-m$ is of order $10^{-4}$, three orders of magnitude below the moment, and it decreases as $1/h$ [Fig.~\ref{fig:quasi}(a)].
+The product $(\mL-m)h$ is independent of the cell size from $N=320$ to $1089$ and of $\beta$ between $48$ and $96$.
+The deficit is therefore a bulk ground-state property and neither a finite-size nor a thermal effect.
+Its origin is the pair term of Eq.~\eqref{eq:Hrot} described in Sec.~\ref{sec:quasi}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig6_quasi_plateau_deficit.pdf}
+\caption{The quasi-plateau deficit is a bulk effect of magnon pairs that crosses over from $x^2$ to $x$ and changes sign near the middle of the plateau.
+(a) $(\mL-m)h$ at $\Delta=0.95$, $\mathbf{h}\perp z$, for three cell sizes and $\beta=48$ (filled) and $96$ (open).
+(b) Dice crystal, $\mL-m$ versus $|x|$ at $h=0.08$, $0.2$, $0.4$. Solid: Eq.~\eqref{eq:crossover} with $x_1=hm/2K$ fixed and $A$ fitted on $|x|\le0.10$; dashed: power law fitted on the same points. Shaded: $|x|=0.2$, $0.3$, measured after the prediction.
+(c) $\Delta=0.9$: the deficit changes sign at $h^*$; lines, $Cx^2[1/h-1/(h_2-h)]$ fitted on $h\ge0.2J$.}
+\label{fig:quasi}
+\end{figure*}
+
+In the window $|x|=0.03$--$0.10$ the deficit appears to scale as $x^{1.5}$.
+Equation~\eqref{eq:crossover} interprets this exponent as a crossover.
+To test it, we fitted the amplitude $A$ on $|x|\le0.10$ with $x_1=hm/2K$ fixed and then measured at $|x|=0.2$ and $0.3$, where the two readings differ most [Fig.~\ref{fig:quasi}(b)].
+At $|x|=0.3$ the power-law extrapolation overestimates the deficit by 30--40\%, while Eq.~\eqref{eq:crossover} matches the dice data to 1\% and the 3/5 data to 8--13\%.
+The local exponent between $|x|=0.2$ and $0.3$ grows with $h$, because larger fields push $x_1$ outward and keep the window closer to the perturbative regime.
+When $x_1$ is fitted freely, it is proportional to $h$, with coefficients within 30\% of $m/2K$.
+For the 3/5 crystal at low field the local exponent falls slightly below 1, so the saturation is somewhat stronger than in Eq.~\eqref{eq:crossover}.
+
+Spin waves show the same crossover directly.
+The ratio of the full LSWT deficit to its second-order value in $x$ is 1 for $|x|\lesssim0.02$ and falls to 0.3--0.7 at $|x|=0.05$ and to 0.05--0.26 at $|x|=0.2$ (Appendix~\ref{app:pairs}).
+
+The optical channel produces the sign change of Eq.~\eqref{eq:deficit}.
+At $\Delta=0.9$ the deficit vanishes at $h^*=0.68J$ for the 3/5 crystal and $1.22J$ for dice, and becomes negative above [Fig.~\ref{fig:quasi}(c)].
+The upper ends of the same plateaus at $\Delta=1$ are $h_2\approx1.24J$ and $2.05J$, so $h^*/h_2=0.55$ and $0.60$, close to the spin-wave value $0.5$.
+In LSWT the dice deficit is exactly odd about $h_2/2$.
+The form $Cx^2[1/h-1/(h_2-h)]$ describes both crystals above $h=0.2J$ with nearly the same amplitude, $C\approx0.009$.
+
+The same physics appears on the other side of $\Delta=1$.
+For $\Delta>1$, $\mathbf{h}\perp z$, the plateau above $\hmin$ also carries a deficit of 0.2--0.9\% that decreases with $h$, because the pair term of Eq.~\eqref{eq:Hrot} is present for either sign of $x$.
+Quasi-plateaus are thus a property of every field perpendicular to the anisotropy axis, not of easy-plane anisotropy alone.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph*{One mechanism.}
+All results follow from a competition between two extensive energies with different origins.
+The anisotropy energy $xNK$ scales with the number of sites, because the whole N\'eel order must rotate with the moment.
+The Zeeman energy $hM$ scales with the moment.
+Their ratio $2|x|K/m$ is the only new field scale.
+For a field along the easy direction the two energies cooperate and only shift the hull, by the bond correlation along the moment.
+For a field along a hard direction they compete, and a crystal holds its plateau only where the Zeeman torque wins, which favors large moments as $m^2$.
+For a field perpendicular to the axis, the residual term that changes the conserved spin by two produces quasi-plateaus.
+The quantum selection of Ref.~\cite{PaperI} enters only through $e_T$ and $K$, both properties of the isotropic ground state.
+
+\paragraph*{Signatures.}
+The field angle turns individual plateaus on and off.
+In an easy-plane material the low-field staircase is present for an in-plane field and absent for a field along the hard axis, and in an easy-axis material the reverse holds.
+The threshold $\hmin\simeq2|x|K/m$ measures $K$ once $x$ is known from the spin-flop field of the balanced square tiling, $h_{\rm sf}=\sqrt{2K_{\rm sq}x/\chi}$.
+At $h=0$ the uniform mode of an easy-axis crystal has the gap $2xK/m$, which scales as $1/m$ like the resonance of a ferrimagnet near compensation.
+These relations hold for any magnet whose low-energy manifold consists of Lieb ferrimagnets, and they are design rules rather than claims about a specific material.
+
+\paragraph*{Range of validity.}
+The rotor is first order in $x$.
+QMC confirms it to $|x|=0.10$ for the thresholds, including the 3/5 crystal close to its $x_c$, and to $|x|=0.05$ for the linear step shifts; beyond that $\epar$ leaves its linear regime.
+The hull for all tilings rests on LSWT alone; QMC confirms it for twelve crystals with $\Delta\le1.25$.
+We computed only $\theta_h=0$ and $90^\circ$; at general angles Table~\ref{tab:symmetry} implies crossovers rather than transitions, and a crystal responds isotropically once $h\gg2|x|K/m$.
+We used the square-tiling value of $\chi$ for all crystals; the agreement of the thresholds within about 10\% indicates that the crystal dependence of $\chi$ is weak on this scale.
+The equal amplitude $C$ of the quasi-plateau deficit in two crystals is an observation we cannot yet explain; spin waves predict amplitudes that differ by a factor of two.
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+The quantum-selected staircase of lozenge tilings survives exchange anisotropy, and the field direction relative to the anisotropy axis decides how.
+A first-order splitting of the Lieb multiplets, set by the difference $K$ between transverse and longitudinal bond correlations, reduces the problem to a rotor with two numbers per crystal.
+For a field along the easy direction the plateaus persist and their steps move by $x\Delta e_d/\Delta m$.
+For a field along a hard direction each plateau opens only above $\hmin$, which grows as $|x|K/m$ and is corrected by the transverse susceptibility near the closing of the window.
+The dilute crystals disappear first.
+For a field perpendicular to the anisotropy axis the plateaus become quasi-plateaus whose deficit comes from zero-point magnon pairs.
+A selection made by zero-point energy can thus be controlled by a single external parameter, the field angle.
+
+\begin{acknowledgments}
+This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government (NRF-2023R1A2C1006050).
+The authors used Claude (Anthropic) to assist with writing code for the numerical computations and figures and with editing the manuscript; all results were checked by the authors, who take full responsibility for the content.
+\end{acknowledgments}
+
+\paragraph*{Data availability.}
+The codes, raw QMC and spin-wave data, and scripts that reproduce every figure are available in Ref.~\cite{DataRepo}.
+
+% =====================================================================
+\appendix
+
+\section{Sign-free SSE for a transverse field}\label{app:sign}
+
+In the frame of Eq.~\eqref{eq:Hrot}, write $a=(1+\Delta)/4$ and $b=(\Delta-1)/4$.
+A rotation by $\pi$ about $z'$ on sublattice $B$ maps $S_j^\pm\to-S_j^\pm$ for $j\in B$.
+Because every bond connects $A$ and $B$, both $aS_i^+S_j^-$ and $bS_i^+S_j^+$ change sign.
+The hopping amplitude becomes $-a\le0$ and the pair amplitude $-b$.
+For $\Delta>1$, $-b<0$ and all off-diagonal elements are nonpositive.
+For $\Delta<1$ a uniform rotation by $\pi/2$ about $z'$ maps $S^\pm\to e^{\pm i\pi/2}S^\pm$, leaves $S_i^+S_j^-$ invariant, and multiplies $S_i^+S_j^+$ by $-1$, so the pair amplitude becomes $b<0$.
+In both cases the diagonal bond term $S_i^{z'}S_j^{z'}-h(S_i^{z'}/z_i+S_j^{z'}/z_j)$ is shifted by a bond constant to make the SSE weights positive.
+The pair vertices are updated by the same directed loops as the hopping vertices, with exits chosen by heat bath.
+
+\section{Spin-wave pair channels}\label{app:pairs}
+
+We start from the isotropic LSWT about the collinear state along the field and treat the pair term $2Sb\sum_{\langle ij\rangle}(a_i^\dagger b_j+{\rm h.c.})$ of the Holstein--Primakoff bosons~\cite{HolsteinPrimakoff1940} at second order.
+It connects magnons of the same kind.
+The second-order occupation of mode $\mu$ is $\sum_\nu|W_{\mu\nu}|^2/(\omega_\mu+\omega_\nu)^2$, where $W$ is the anomalous part of the pair term in the magnon basis.
+Acoustic pairs contribute with one sign and optical pairs with the other, which gives Eq.~\eqref{eq:deficit}.
+In a finite cell the uniform acoustic mode, which is the rotor of Eq.~\eqref{eq:LMG}, contributes a term of order $1/N$; with it removed, $F_{\rm ac}h$ is constant at low field ($1.15$--$1.20$ for 3/5, $0.50$--$0.65$ for dice).
+The full LSWT deficit, obtained from the Bogoliubov transformation with the pair term included, equals the second-order value for $|x|\lesssim0.02$ and falls below it for larger $|x|$ (Table~\ref{tab:R}).
+Scanning $h$ up to the LSWT upper edge shows that the deficit vanishes at $h\approx h_2/2$; for dice it is exactly odd about this point.
+
+\begin{table}[b]
+\caption{Ratio $R$ of the full LSWT deficit to its second-order value (uniform mode removed) at $h=0.2J$.}
+\label{tab:R}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$|x|$ & 0.005 & 0.01 & 0.02 & 0.05 & 0.1 & 0.2 \\
+\hline
+3/5 & 1.23 & 1.02 & 0.75 & 0.40 & 0.21 & 0.10 \\
+dice & 1.32 & 1.19 & 0.99 & 0.65 & 0.40 & 0.20 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Values of $R$ above 1 at the smallest $|x|$ come from the uniform mode, whose exact contribution in a finite cell is not removed from the numerator.
+
+\section{Numerical details}\label{app:numerics}
+
+\paragraph*{Exact diagonalization.}
+For tilings of 12--24 sites, $E(S_z)$ is a parabola in $S_z^2$ with curvature $xNK/M^2$ to first order in $x$, with residual $10^{-12}$.
+
+\paragraph*{QMC runs.}
+Table~\ref{tab:runs} lists the cell sizes, temperatures, and seeds of each data set.
+Thresholds $\hmin$ are defined by $m=0.99\,\mL$ and extrapolated linearly in $T$ from $\beta=48$ and $96$; the rotor values in Fig.~\ref{fig:hard}(c) use the same criterion.
+In the quasi-plateau runs the integrated autocorrelation time of $m$ was 1--2 sweeps.
+
+\begin{table}[b]
+\caption{QMC data sets. All runs used 5000 thermalization and 20000--30000 measurement sweeps.}
+\label{tab:runs}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Geometry & $\Delta$ & $N$ & $\beta J$ \\
+\hline
+$\mathbf{h}\parallel z$, hard axis & 0.95--0.99 & 384--1296 & 48, 96 \\
+$\mathbf{h}\parallel z$, easy axis & 1.02--1.25 & 576--1296 & 24, 36 \\
+$\mathbf{h}\perp z$, hard plane & 1.02--1.10 & 500, 576 & 48, 96 \\
+$\mathbf{h}\perp z$, easy plane & 0.70--0.97 & 320--1089 & 24--96 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Size dependence of $K$.}
+For the 1/11 and 1/9 crystals at $\Delta=1$, $K$ approaches its thermodynamic value as $K(J_{\rm tot})=K_\infty(1-a/J_{\rm tot})$ with total spin $J_{\rm tot}=mN$ and $a\approx1$; $K_\infty=0.120J$ and $0.123J$.
+For the 3/5 and dice cells used here the correction is about 2\%, below the accuracy of the rotor comparisons.
+
+\paragraph*{Crossover of $\epar$.}
+For the twelve crystals of Fig.~\ref{fig:sequence}, $\epar(\Delta)$ is linear in $x$ up to $x^*$ and grows as $\sqrt{x}$ beyond it, with $\sqrt{x^*}\approx5m$ for all of them.
+
+\begin{thebibliography}{99}
+
+\bibitem{Villain1980} J. Villain, R. Bidaux, J.-P. Carton, and R. Conte, Order as an effect of disorder, \href{https://doi.org/10.1051/jphys:0198000410110126300}{J. Phys. (Paris) \textbf{41}, 1263 (1980)}.
+
+\bibitem{Henley1989} C. L. Henley, Ordering due to disorder in a frustrated vector antiferromagnet, \href{https://doi.org/10.1103/PhysRevLett.62.2056}{Phys. Rev. Lett. \textbf{62}, 2056 (1989)}.
+
+\bibitem{Henley2006} C. L. Henley, Order by disorder and gaugelike degeneracy in a quantum pyrochlore antiferromagnet, \href{https://doi.org/10.1103/PhysRevLett.96.047201}{Phys. Rev. Lett. \textbf{96}, 047201 (2006)}.
+
+\bibitem{LiebMattis1962} E. Lieb and D. Mattis, Ordering energy levels of interacting spin systems, \href{https://doi.org/10.1063/1.1724276}{J. Math. Phys. \textbf{3}, 749 (1962)}.
+
+\bibitem{Lieb1989} E. H. Lieb, Two theorems on the Hubbard model, \href{https://doi.org/10.1103/PhysRevLett.62.1201}{Phys. Rev. Lett. \textbf{62}, 1201 (1989)}.
+
+\bibitem{PaperI} TODO-PaperI: S. Yoo, J. Choi, C. Kim, H. Y. Kwon, and C. Won, Quantum order by disorder among lozenge tilings: a ferrimagnetic plateau at three-fifths saturation (2026), arXiv number to be added.
+
+\bibitem{Wessel2003} S. Wessel, A. Jagannathan, and S. Haas, Quantum antiferromagnetism in quasicrystals, \href{https://doi.org/10.1103/PhysRevLett.90.177205}{Phys. Rev. Lett. \textbf{90}, 177205 (2003)}.
+
+\bibitem{Jagannathan2006} A. Jagannathan, R. Moessner, and S. Wessel, Inhomogeneous quantum antiferromagnetism on periodic lattices, \href{https://doi.org/10.1103/PhysRevB.74.184410}{Phys. Rev. B \textbf{74}, 184410 (2006)}.
+
+\bibitem{Szallas2009} A. Szallas, A. Jagannathan, and S. Wessel, Phason-disordered two-dimensional quantum antiferromagnets, \href{https://doi.org/10.1103/PhysRevB.79.172406}{Phys. Rev. B \textbf{79}, 172406 (2009)}.
+
+\bibitem{Jagannathan2012} A. Jagannathan, B. Dou\c{c}ot, A. Szallas, and S. Wessel, Geometric fluctuations in a two-dimensional quantum antiferromagnet, \href{https://doi.org/10.1103/PhysRevB.85.094434}{Phys. Rev. B \textbf{85}, 094434 (2012)}.
+
+\bibitem{Jagannathan2013} A. Jagannathan and A. Szallas, Geometry fluctuations and Casimir effect in a quantum antiferromagnet, \href{https://doi.org/10.1140/epjb/e2012-30797-4}{Eur. Phys. J. B \textbf{86}, 76 (2013)}.
+
+\bibitem{Honecker2004} A. Honecker, J. Schulenburg, and J. Richter, Magnetization plateaus in frustrated antiferromagnetic quantum spin models, \href{https://doi.org/10.1088/0953-8984/16/11/025}{J. Phys.: Condens. Matter \textbf{16}, S749 (2004)}.
+
+\bibitem{Lipkin1965} H. J. Lipkin, N. Meshkov, and A. J. Glick, Validity of many-body approximation methods for a solvable model: (I). Exact solutions and perturbation theory, Nucl. Phys. \textbf{62}, 188 (1965).
+
+\bibitem{Watanabe2012} H. Watanabe and H. Murayama, Unified description of Nambu-Goldstone bosons without Lorentz invariance, \href{https://doi.org/10.1103/PhysRevLett.108.251602}{Phys. Rev. Lett. \textbf{108}, 251602 (2012)}.
+
+\bibitem{Sandvik1999} A. W. Sandvik, Stochastic series expansion method with operator-loop update, \href{https://doi.org/10.1103/PhysRevB.59.R14157}{Phys. Rev. B \textbf{59}, R14157 (1999)}.
+
+\bibitem{Syljuasen2002} O. F. Sylju\aa sen and A. W. Sandvik, Quantum Monte Carlo with directed loops, \href{https://doi.org/10.1103/PhysRevE.66.046701}{Phys. Rev. E \textbf{66}, 046701 (2002)}.
+
+\bibitem{Colpa1978} J. H. P. Colpa, Diagonalization of the quadratic boson Hamiltonian, \href{https://doi.org/10.1016/0378-4371(78)90160-7}{Physica A \textbf{93}, 327 (1978)}.
+
+\bibitem{HolsteinPrimakoff1940} T. Holstein and H. Primakoff, Field dependence of the intrinsic domain magnetization of a ferromagnet, \href{https://doi.org/10.1103/PhysRev.58.1098}{Phys. Rev. \textbf{58}, 1098 (1940)}.
+
+\bibitem{DataRepo} S. Yoo \textit{et al.}, code and data for this article (2026), \url{https://github.com/cywon-commits/lozenge-xxz-tiling}.
+
+\end{thebibliography}
+
+\end{document}

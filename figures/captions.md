@@ -15,7 +15,17 @@ the moment is tilted below h₋; field in the easy plane (Δ < 1, h ⊥ z): quas
 the dilute window shrinks to a degenerate sliver at Δ = 0.99 and disappears for Δ ≤ 0.97.
 (b) First field leaving the square state: √|x| growth for the hard-axis field, ≈ 0.03–0.05 J for the easy-axis field.
 
-**Fig. 3 — Hard-direction field: the plateau opens at the rotor threshold.**
+**Fig. 3 — One rule for the step shift.**
+3/5 → dice step field versus x. Lines: h = h₁ + x·Δe_d/Δm with h₁ = 0.261 (A1 extrapolation) and e_d the bond correlation along the moment:
+s_∥ = −0.40 (moment ∥ anisotropy axis), s_⊥ = +0.33 (moment ⊥ axis); s_∥ + 2s_⊥ = h. Circles: A1 (Δ < 1, h ∥ z); triangles: upper end of the
+3/5 hull window from A2 (Δ > 1, h ∥ z; Δ = 1.10, 1.25 leave the linear regime, e_∥ ∝ √x crossover); squares: A4 (h ⊥ z).
+
+**Fig. 4 — The hull skeleton survives anisotropy.**
+Depth of each hull vertex below the chord of its neighbours (Bloch spin waves, 32641 structures, nk = 24), Δ < 1 with the field in the easy plane and
+Δ > 1 with the field along the easy axis. square and dice are endpoints. 3/5 stays deepest; 1/7 and 1/4 leave the hull away from Δ = 1;
+3/7* (m = 1/14) is a 1/3–3/5 compositional mixture whose depth equals the (≈ 0) interface energy.
+
+**Fig. 5 — Hard-direction field: the plateau opens at the rotor threshold.**
 (a) m/m_L of the 3/5 crystal for h ∥ z at Δ = 0.99, 0.97, 0.95 (QMC, N = 980, β = 48; filled) and for h ⊥ z at Δ = 1.05 (N = 500; open squares).
 Lines: rotor m/m_L = c + χh(1 − c²)/m_L, c = min[1, m_L h/(2|x|K + χh²)]. The two geometries with the same |x| fall on one curve.
 (b) Z₂ order parameter n_z² = (e_⊥ − e_D)/K (e_D = ∂E/∂Δ) at Δ = 1.05, h ⊥ z; lines 1 − c². Dotted: h₋ (T → 0).
@@ -23,16 +33,6 @@ Lines: rotor m/m_L = c + χh(1 − c²)/m_L, c = min[1, m_L h/(2|x|K + χh²)]. 
 Filled: h ∥ z, Δ = 0.95–0.99 (A1). Open: h ⊥ z, Δ = 1.02, 1.05, 1.08, 1.10 (A4, A7; 3/5 at Δ = 1.10 is β = 48 only).
 At Δ = 1.08 and 1.10 the 3/5 threshold is 1.35–1.45 times the linear estimate 2xK/m and agrees with the rotor to 1–4 %: the χh² term
 (transverse susceptibility of the Néel background) is required. Fitting K in the tilted region with χ fixed gives K within 1.4 % of its Δ = 1 value.
-
-**Fig. 4 — One rule for the step shift.**
-3/5 → dice step field versus x. Lines: h = h₁ + x·Δe_d/Δm with h₁ = 0.261 (A1 extrapolation) and e_d the bond correlation along the moment:
-s_∥ = −0.40 (moment ∥ anisotropy axis), s_⊥ = +0.33 (moment ⊥ axis); s_∥ + 2s_⊥ = h. Circles: A1 (Δ < 1, h ∥ z); triangles: upper end of the
-3/5 hull window from A2 (Δ > 1, h ∥ z; Δ = 1.10, 1.25 leave the linear regime, e_∥ ∝ √x crossover); squares: A4 (h ⊥ z).
-
-**Fig. 5 — The hull skeleton survives anisotropy.**
-Depth of each hull vertex below the chord of its neighbours (Bloch spin waves, 32641 structures, nk = 24), Δ < 1 with the field in the easy plane and
-Δ > 1 with the field along the easy axis. square and dice are endpoints. 3/5 stays deepest; 1/7 and 1/4 leave the hull away from Δ = 1;
-3/7* (m = 1/14) is a 1/3–3/5 compositional mixture whose depth equals the (≈ 0) interface energy.
 
 **Fig. 6 — Quasi-plateau deficit (field in the easy plane): a bulk x² → x crossover.**
 (a) (m_L − m)·h at Δ = 0.95 for three sizes and β = 48 (filled), 96 (open): size- and temperature-independent, ≈ c/h (band c = 1.9–2.4 × 10⁻⁵).

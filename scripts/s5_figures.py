@@ -22,7 +22,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8, 'axes.labelsi
                      'axes.edgecolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2, 'axes.labelcolor': INK,
                      'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'xtick.direction': 'in', 'ytick.direction': 'in',
                      'lines.linewidth': 1.4, 'lines.markersize': 4, 'legend.frameon': False, 'savefig.dpi': 300,
-                     'axes.spines.top': False, 'axes.spines.right': False, 'mathtext.fontset': 'dejavusans'})
+                     'axes.spines.top': False, 'axes.spines.right': False, 'mathtext.fontset': 'dejavusans', 'pdf.fonttype': 42})
 W1, W2 = 3.4, 7.0   # PRB column widths (inch)
 
 
@@ -100,7 +100,7 @@ def fig1():
                  plt.Rectangle((0, 0), 1, 1, color=GRID, label='±10%')],
               loc='lower right', handletextpad=0.3, borderaxespad=0.1, fontsize=6.3)
     tag(ax, '(c)')
-    save(fig, 'fig3_hard_direction')
+    save(fig, 'fig5_hard_direction')
 
 
 # ---------------------------------------------------------------- Fig 2
@@ -193,7 +193,7 @@ def fig3():
                        Line2D([], [], marker='v', ls='', color=C1, ms=4.5, label='h ∥ z, Δ > 1'),
                        Line2D([], [], marker='s', ls='', color=C2, ms=4, label='h ⊥ z')], loc='lower left', handletextpad=0.2)
     ax.set_xlabel('x = Δ − 1'); ax.set_ylabel('3/5 → dice step field (J)'); ax.set_xlim(-0.06, 0.27); ax.set_ylim(0.15, 0.31)
-    save(fig, 'fig4_step_shift_rule')
+    save(fig, 'fig3_step_shift_rule')
 
 
 # ---------------------------------------------------------------- Fig 4
@@ -219,7 +219,7 @@ def fig4():
     ax.set_xlim(-0.4, len(Ds) - 0.2); ax.set_xlabel('Δ   (Δ < 1: h in easy plane;  Δ > 1: h ∥ easy axis)')
     ax.set_ylabel('hull depth below neighbour chord (J)')
     ax.text(0.02, 0.97, 'square and dice: endpoints, always on the hull', transform=ax.transAxes, fontsize=6.5, color=INK2, va='top')
-    save(fig, 'fig5_hull_skeleton')
+    save(fig, 'fig4_hull_skeleton')
 
 
 # ---------------------------------------------------------------- Fig 5
