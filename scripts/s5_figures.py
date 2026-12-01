@@ -77,22 +77,28 @@ def fig1():
     ax.set_xlim(0, 0.4); ax.set_ylim(-0.05, 1.05); ax.set_xlabel('h (J)'); ax.set_ylabel(r'$n_z^2 = (e_\perp - e_D)/K$')
     ax.set_title('h ⊥ z, Δ = 1.05', loc='left', color=INK2)
     tag(ax, '(b)')
-    # (c) h_- (T -> 0) vs the rotor threshold  [docs/STATUS_KO.md: 'A1 h- T -> 0 extrapolation' and 'A4 Delta = 1.05' tables]
+    # (c) QMC h_- (m = 0.99 m_L, T -> 0) vs the same 99% point of the rotor.  h || z, Delta < 1: docs/STATUS_KO.md A1 'h- T -> 0' table;
+    #     h perp z, Delta > 1: a7_summary.json (A4 Delta = 1.05 re-analysed with A7; 3/5 Delta = 1.10 has beta = 48 only)
     ax = axs[2]
+    def rot99(n, x):
+        hh_ = np.linspace(1e-3, 1.2, 24000); return hh_[np.argmax(rotor(n, x, hh_)[0] >= 0.99)]
     pts = [('1/2', 0.99, 0.0411), ('1/2', 0.97, 0.1322), ('1/2', 0.95, 0.250), ('1/3', 0.99, 0.0588), ('1/3', 0.97, 0.205),
            ('3/5', 0.99, 0.0403), ('3/5', 0.97, 0.1216), ('dice', 0.99, 0.0301), ('dice', 0.97, 0.0961)]
     sty = {'1/2': (C3, '^'), '1/3': (C1, 'v'), '3/5': (C2, 's'), 'dice': (C7, 'D')}
     for n, D, hm in pts:
-        c, mk = sty[n]; ax.plot(hminus(n, 1 - D), hm, mk, color=c, ms=4, mec='white', mew=0.4)
-    for n, hm in (('3/5', 0.2225), ('dice', 0.1554)):
-        c, mk = sty[n]; ax.plot(hminus(n, 0.05), hm, mk, mfc='none', mec=c, ms=5, mew=1.0)
-    t = np.linspace(0, 0.3, 2); ax.plot(t, t, '-', color=INK2, lw=0.8); ax.fill_between(t, 0.8 * t, 1.2 * t, color=GRID, lw=0, zorder=0)
-    ax.set_xlim(0, 0.3); ax.set_ylim(0, 0.3); ax.set_aspect('equal')
-    ax.set_xlabel(r'rotor $h_-=[m-\sqrt{m^2-8\chi|x|K}]/2\chi$'); ax.set_ylabel('QMC h$_-$ (T → 0)')
+        c, mk = sty[n]; ax.plot(rot99(n, 1 - D), hm, mk, color=c, ms=4, mec='white', mew=0.4)
+    A7 = json.load(open(os.path.join(D4, 'a7_summary.json')))
+    for k, v in A7.items():
+        n, D = k.split('_'); c, mk = sty[n]; y = v['h99_T0'] if v.get('h99_T0') else v['h99_b48']
+        ax.plot(v['rot99'], y, mk, mfc='none', mec=c, ms=5, mew=1.0)
+    t = np.array([0.02, 0.7]); ax.plot(t, t, '-', color=INK2, lw=0.8); ax.fill_between(t, 0.9 * t, 1.1 * t, color=GRID, lw=0, zorder=0)
+    ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(0.025, 0.6); ax.set_ylim(0.025, 0.6); ax.set_aspect('equal')
+    tk = [0.03, 0.1, 0.3]; ax.set_xticks(tk); ax.set_xticklabels([f'{v:g}' for v in tk]); ax.set_yticks(tk); ax.set_yticklabels([f'{v:g}' for v in tk]); ax.minorticks_off()
+    ax.set_xlabel('rotor h$_-$ (m = 0.99 m$_L$)'); ax.set_ylabel('QMC h$_-$ (T → 0)')
     ax.legend(handles=[Line2D([], [], marker=sty[n][1], ls='', color=sty[n][0], ms=4, label=n) for n in sty]
-              + [Line2D([], [], marker='s', ls='', mfc='none', mec=INK2, ms=4.5, label='h ⊥ z, Δ = 1.05')],
-              loc='upper left', handletextpad=0.2, borderaxespad=0.1, fontsize=6.3)
-    ax.text(0.17, 0.235, '±20%', color=INK2, fontsize=6.5, ha='right')
+              + [Line2D([], [], marker='s', ls='', mfc='none', mec=INK2, ms=4.5, label='h ⊥ z, Δ > 1'),
+                 plt.Rectangle((0, 0), 1, 1, color=GRID, label='±10%')],
+              loc='lower right', handletextpad=0.3, borderaxespad=0.1, fontsize=6.3)
     tag(ax, '(c)')
     save(fig, 'fig3_hard_direction')
 

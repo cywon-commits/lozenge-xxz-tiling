@@ -19,7 +19,10 @@ the dilute window shrinks to a degenerate sliver at Δ = 0.99 and disappears for
 (a) m/m_L of the 3/5 crystal for h ∥ z at Δ = 0.99, 0.97, 0.95 (QMC, N = 980, β = 48; filled) and for h ⊥ z at Δ = 1.05 (N = 500; open squares).
 Lines: rotor m/m_L = c + χh(1 − c²)/m_L, c = min[1, m_L h/(2|x|K + χh²)]. The two geometries with the same |x| fall on one curve.
 (b) Z₂ order parameter n_z² = (e_⊥ − e_D)/K (e_D = ∂E/∂Δ) at Δ = 1.05, h ⊥ z; lines 1 − c². Dotted: h₋ (T → 0).
-(c) QMC h₋ (T → 0 extrapolation from β = 48, 96, 192) against h₋ = [m − √(m² − 8χ|x|K)]/(2χ); band ±20%.
+(c) QMC h₋ (m = 0.99 m_L, T → 0 from β = 48, 96) against the same 99% point of the rotor, log scales; band ±10%.
+Filled: h ∥ z, Δ = 0.95–0.99 (A1). Open: h ⊥ z, Δ = 1.02, 1.05, 1.08, 1.10 (A4, A7; 3/5 at Δ = 1.10 is β = 48 only).
+At Δ = 1.08 and 1.10 the 3/5 threshold is 1.35–1.45 times the linear estimate 2xK/m and agrees with the rotor to 1–4 %: the χh² term
+(transverse susceptibility of the Néel background) is required. Fitting K in the tilted region with χ fixed gives K within 1.4 % of its Δ = 1 value.
 
 **Fig. 4 — One rule for the step shift.**
 3/5 → dice step field versus x. Lines: h = h₁ + x·Δe_d/Δm with h₁ = 0.261 (A1 extrapolation) and e_d the bond correlation along the moment:
