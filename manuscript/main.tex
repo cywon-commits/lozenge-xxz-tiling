@@ -136,7 +136,7 @@ The field is along an \emph{easy} direction for $\Delta>1$, $\mathbf{h}\parallel
 It is along a \emph{hard} direction for $\Delta<1$, $\mathbf{h}\parallel z$ and for $\Delta>1$, $\mathbf{h}\perp z$.
 Independently, $\mathbf{h}\parallel z$ conserves $S^z_{\rm tot}$ and $\mathbf{h}\perp z$ does not.
 
-\begin{table}[b]
+\begin{table}[t]
 \caption{Spin symmetry left by the field for $\Delta\neq1$, the conserved quantity, and the director component $\mathbf{n}$ (moment direction of a crystal) that breaks it: $U(1)$ for $\mathbf{h}\parallel z$, $Z_2$ for $\mathbf{h}\parallel x$; at other angles only a crossover remains.}
 \label{tab:symmetry}
 \begin{ruledtabular}
@@ -182,7 +182,7 @@ $K$ is a property of the isotropic ground state.
 We obtained it from the bond correlations of the $\Delta=1$ QMC data of Ref.~\cite{PaperI} (Table~\ref{tab:K}).
 It grows almost linearly with the moment, $K\approx0.108J+0.77Jm$: crystals with larger moments are more classical.
 
-\begin{table}[b]
+\begin{table}[t]
 \caption{Moment per site $m$ and anisotropy stiffness $K=\eperp-\epar$ (from $\Delta=1$ QMC, finite cells of $N=384$--$1296$ sites), and the anisotropy $x_c=m^2/(8\chi K)$ at which the plateau window closes for a field along a hard direction ($\chi=0.065/J$).}
 \label{tab:K}
 \begin{ruledtabular}
@@ -388,6 +388,41 @@ One tiling outside the reference set, with $M/\Md=3/7$, appears as a shallow ver
 Its coordination statistics are exactly those of a mixture of the 1/3 and 3/5 crystals with site fraction $0.643$, so its depth measures the interface energy between them, which is zero within our resolution.
 We therefore do not count it as a new plateau.
 
+The limit $\Delta\to\infty$ can be treated exactly and closes the easy-axis case.
+The N\'eel state along $z$ is then the unperturbed ground state of every tiling, with the same Ising energy $-\Delta/2$ per site.
+A spin exchange on bond $\langle ij\rangle$ breaks $z_i+z_j-2$ neighboring bonds and costs $\Delta(z_i+z_j-2)/2$, so to second order in $J/\Delta$
+\begin{equation}
+e_T=-\frac{\Delta}{2}-\frac{A_T}{2\Delta}-hm_T,\qquad
+A_T=\frac{1}{N}\sum_{\langle ij\rangle}\frac{1}{z_i+z_j-2} .
+\label{eq:ising}
+\end{equation}
+The field does not enter the energy denominators because the exchange conserves $S^z_{\rm tot}$.
+The staircase is therefore fixed in the variable $\Delta h$, and all step fields scale as $1/\Delta$.
+Table~\ref{tab:ising} lists the hull of Eq.~\eqref{eq:ising} over the same set of tilings.
+The skeleton is unchanged: square has the largest $A_T=1/3$, the 3/5 crystal ($A_T=11/35$) holds the window $0.119\le\Delta h\le0.214$, and dice ($A_T=2/7$) follows.
+The QMC values of $\Delta h$ for the 3/5$\to$dice step, $0.268$ at $\Delta=1$ and $0.243$ at $\Delta=1.25$, approach the limit $0.214$ from above.
+In LSWT the product $\Delta h$ of the same step converges to $0.127$ at $\Delta=4$; LSWT underestimates the step fields at all $\Delta$ but gives the same order of tilings.
+Because $A_T$ is a sum over bonds of a function of the two coordinations, mixtures of two crystals lie exactly on the chord between them at this order.
+This explains the degenerate group of dilute crystals at a single field and the vanishing depth of the 1/3--3/5 mixtures found above.
+The 3/5 plateau thus never disappears for a field along the easy axis; its width decreases as $0.095J^2/\Delta$ in absolute terms and stays a fixed fraction of the staircase.
+
+\begin{table}[t]
+\caption{Hull of the Ising-limit functional of Eq.~\eqref{eq:ising} for $\mathbf{h}\parallel z$: vertices and the scaled field $\Delta h$ of the step to the next vertex. The 1/11 and 1/9 crystals, and the 1/3--3/5 mixtures, are degenerate on their chords.}
+\label{tab:ising}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Vertex & $M/\Md$ & $A_T$ & $\Delta h$ of next step ($J^2$) \\
+\hline
+square & 0 & 0.3333 & 0.038 \\
+1/11, 1/9 & 0.091, 0.111 & 0.3322, 0.3319 & 0.038, 0.081 \\
+1/5 & 0.200 & 0.3295 & 0.105 \\
+1/3 & 0.333 & 0.3249 & 0.119 \\
+3/5 & 0.600 & 0.3143 & 0.214 \\
+dice & 1 & 0.2857 & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{fig4_hull_skeleton.pdf}
 \caption{The hull skeleton survives anisotropy for a field along the easy direction.
@@ -420,6 +455,12 @@ There the measured threshold is $1.35$--$1.45$ times the linear estimate $2|x|K/
 The transverse susceptibility of the N\'eel background is thus required to describe the threshold.
 Fitting $K$ to the tilted part of the curves with $\chi$ fixed returns the $\Delta=1$ value of Table~\ref{tab:K} to within $1.4\%$, so the first-order rotor holds up to $|x|=0.10$ without corrections to $K$.
 At $\Delta=1.10$ and $h\ge0.70J$ the 3/5 magnetization exceeds $\mL$ by up to 1\%, the rounded onset of the tilt above $h=m/(2\chi)$ predicted at the upper end of the window.
+
+For strong easy-axis anisotropy the plateau windows of all crystals are closed ($x>x_c$ of Table~\ref{tab:K}), and the selection changes character.
+In the Ising limit the moment is locked to $z$ and does not couple to a transverse field.
+The field enters only through single-spin flips of cost $\Delta z_i/2$, which add $-h^2B_T/(2\Delta)$ to Eq.~\eqref{eq:ising} with $B_T=N^{-1}\sum_i1/z_i$.
+The sequence of tilings is then ordered by $\langle1/z\rangle$ and not by the moment, and the transition fields are independent of $\Delta$: the square tiling is stable up to $h\approx0.69J$, balanced tilings rich in $z=3$ sites follow, and dice is reached at $h\approx1.53J$.
+The magnetization is linear in $h$ throughout, without plateaus.
 
 \subsection{Field perpendicular to the anisotropy axis: quasi-plateaus}\label{sec:res_quasi}
 
@@ -482,7 +523,8 @@ These relations hold for any magnet whose low-energy manifold consists of Lieb f
 \paragraph*{Range of validity.}
 The rotor is first order in $x$.
 QMC confirms it to $|x|=0.10$ for the thresholds, including the 3/5 crystal close to its $x_c$, and to $|x|=0.05$ for the linear step shifts; beyond that $\epar$ leaves its linear regime.
-The hull for all tilings rests on LSWT alone; QMC confirms it for twelve crystals with $\Delta\le1.25$.
+The hull for all tilings rests on LSWT at intermediate $\Delta$; QMC confirms it for twelve crystals with $\Delta\le1.25$, and Eq.~\eqref{eq:ising} fixes it exactly for $\Delta\to\infty$.
+For a field along the hard axis our QMC stops at $\Delta=0.95$, where the 3/5 window has narrowed to $0.046J$; whether the 3/5 phase survives at smaller $\Delta$ as a tilted state without a plateau, as the rotor suggests, is open.
 We computed only $\theta_h=0$ and $90^\circ$; at general angles Table~\ref{tab:symmetry} implies crossovers rather than transitions, and a crystal responds isotropically once $h\gg2|x|K/m$.
 We used the square-tiling value of $\chi$ for all crystals; the agreement of the thresholds within about 10\% indicates that the crystal dependence of $\chi$ is weak on this scale.
 The equal amplitude $C$ of the quasi-plateau deficit in two crystals is an observation we cannot yet explain; spin waves predict amplitudes that differ by a factor of two.
@@ -530,7 +572,7 @@ In a finite cell the uniform acoustic mode, which is the rotor of Eq.~\eqref{eq:
 The full LSWT deficit, obtained from the Bogoliubov transformation with the pair term included, equals the second-order value for $|x|\lesssim0.02$ and falls below it for larger $|x|$ (Table~\ref{tab:R}).
 Scanning $h$ up to the LSWT upper edge shows that the deficit vanishes at $h\approx h_2/2$; for dice it is exactly odd about this point.
 
-\begin{table}[b]
+\begin{table}[t]
 \caption{Ratio $R$ of the full LSWT deficit to its second-order value (uniform mode removed) at $h=0.2J$.}
 \label{tab:R}
 \begin{ruledtabular}
@@ -555,7 +597,7 @@ Table~\ref{tab:runs} lists the cell sizes, temperatures, and seeds of each data 
 Thresholds $\hmin$ are defined by $m=0.99\,\mL$ and extrapolated linearly in $T$ from $\beta=48$ and $96$; the rotor values in Fig.~\ref{fig:hard}(c) use the same criterion.
 In the quasi-plateau runs the integrated autocorrelation time of $m$ was 1--2 sweeps.
 
-\begin{table}[b]
+\begin{table}[t]
 \caption{QMC data sets. All runs used 5000 thermalization and 20000--30000 measurement sweeps.}
 \label{tab:runs}
 \begin{ruledtabular}
