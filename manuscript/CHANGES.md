@@ -14,3 +14,9 @@
 - Sec. V.B: Ising limit for a transverse field (selection by <1/z>, no plateaus).
 - Sec. VI: range of validity updated; fate of the 3/5 phase for a hard-axis field below Delta = 0.95 stated as open (work order A8).
 - Calculations changed: none of the existing ones; one new analytic/enumeration result added.
+
+## v0.3 (2026-12-02) — Ising / charge-order correspondence
+- Sec. VI: new paragraph (tiling = NN triangular Ising AF ground state = lattice gas at filling 1/3–2/3; 3/5 crystal = five-sublattice state, filling 2/5; selected by V2, V3 for 0 < V3/V2 < 1; proposed 2/5 configuration of Jin et al. is the 3/5 crystal).
+- Appendix D (mapping) with Fig. 7 (figures/figS_mapping.pdf); data/stage7/classical_selection.json.
+- New references: Wannier 1950, Blöte–Hilhorst 1982, Kaburagi–Kanamori 1978 (original not read; cited only as the model), Jin et al. 2021 (Fig. S11 compared directly).
+- Order of references in the list is not yet the order of first citation; fix at R0.

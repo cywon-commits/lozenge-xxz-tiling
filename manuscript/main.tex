@@ -520,6 +520,17 @@ The threshold $\hmin\simeq2|x|K/m$ measures $K$ once $x$ is known from the spin-
 At $h=0$ the uniform mode of an easy-axis crystal has the gap $2xK/m$, which scales as $1/m$ like the resonance of a ferrimagnet near compensation.
 These relations hold for any magnet whose low-energy manifold consists of Lieb ferrimagnets, and they are design rules rather than claims about a specific material.
 
+\paragraph*{Relation to Ising magnets and charge order.}
+The tilings have a second meaning that connects the 3/5 crystal to other systems.
+A lozenge tiling is a ground state of the nearest-neighbor Ising antiferromagnet on the triangular lattice~\cite{Wannier1950,BloteHilhorst1982}: every triangle has exactly one pair of parallel spins, and erasing those bonds leaves the tiling, with sublattice equal to spin, coordination equal to the number of antiparallel neighbors, and $M$ equal to the Ising magnetization (Appendix~\ref{app:mapping}).
+The square tiling is the stripe state, dice is the up-up-down state with one third of the saturation magnetization, and the 3/5 crystal is a five-sublattice up-up-up-down-down state with one fifth of it and a $\sqrt3\times\sqrt7$ cell.
+In lattice-gas language the tilings are the configurations with one or two particles on every triangle, at fillings between 1/3 and 2/3, and the 3/5 crystal has filling 2/5 or 3/5.
+Any weak interaction beyond nearest neighbors then acts as a selecting field on the same manifold.
+We find that classical second- and third-neighbor repulsions $V_2$ and $V_3$ place the 3/5 crystal on the hull for $0<V_3/V_2<1$, between the stripe and the up-up-down states (all periodic tilings with up to 36 sites per cell).
+This is the triangular lattice gas with up to third-neighbor interactions~\cite{Kaburagi1978}.
+Stripe crystals at fillings 2/5 and 3/5 were reported in WSe$_2$/WS$_2$ moir\'e superlattices, and the charge configuration proposed there for filling 2/5 is the 3/5 crystal~\cite{Jin2021}.
+Two unrelated mechanisms, quantum zero-point energy with a Zeeman field here and classical further-neighbor repulsion with a chemical potential there, thus single out the same structure between the same two end states.
+
 \paragraph*{Range of validity.}
 The rotor is first order in $x$.
 QMC confirms it to $|x|=0.10$ for the thresholds, including the 3/5 crystal close to its $x_c$, and to $|x|=0.05$ for the linear step shifts; beyond that $\epar$ leaves its linear regime.
@@ -619,6 +630,23 @@ For the 3/5 and dice cells used here the correction is about 2\%, below the accu
 \paragraph*{Crossover of $\epar$.}
 For the twelve crystals of Fig.~\ref{fig:sequence}, $\epar(\Delta)$ is linear in $x$ up to $x^*$ and grows as $\sqrt{x}$ beyond it, with $\sqrt{x^*}\approx5m$ for all of them.
 
+\section{Tilings as Ising ground states}\label{app:mapping}
+
+Figure~\ref{fig:mapping} shows the correspondence used in Sec.~\ref{sec:discussion}.
+In a ground state of the nearest-neighbor triangular Ising antiferromagnet each triangle contains one frustrated bond, which is shared by two triangles; erasing it merges them into a lozenge.
+The kept bonds join antiparallel spins, so the tiling graph is bipartite and its two sublattices are the up and down spins.
+The correspondence is one to one up to a global spin flip.
+The energy comparison with further-neighbor Ising couplings was made by evaluating $\tfrac12\sum_{\mathbf r}v(\mathbf r)\langle\sigma_i\sigma_{i+\mathbf r}\rangle$ for every periodic tiling and taking the lower hull in the plane of magnetization and energy.
+
+\begin{figure*}[t]
+\includegraphics[width=0.9\textwidth]{figS_mapping.pdf}
+\caption{A lozenge tiling is a ground state of the nearest-neighbor triangular Ising antiferromagnet.
+(a) Each triangle has one pair of parallel spins (thick bond); the pair is shared by two triangles, and erasing it gives one lozenge.
+(b) Ising states of the stripe, five-sublattice, and up-up-down types, with magnetization 0, 1/5, and 1/3 of saturation; down spins read as particles give lattice-gas fillings 1/2, 2/5, and 1/3.
+(c) The same sites after erasing the frustrated bonds: the square, 3/5, and dice tilings. Numbers are the coordinations $z$, equal to the number of antiparallel neighbors.}
+\label{fig:mapping}
+\end{figure*}
+
 \begin{thebibliography}{99}
 
 \bibitem{Villain1980} J. Villain, R. Bidaux, J.-P. Carton, and R. Conte, Order as an effect of disorder, \href{https://doi.org/10.1051/jphys:0198000410110126300}{J. Phys. (Paris) \textbf{41}, 1263 (1980)}.
@@ -656,6 +684,14 @@ For the twelve crystals of Fig.~\ref{fig:sequence}, $\epar(\Delta)$ is linear in
 \bibitem{Colpa1978} J. H. P. Colpa, Diagonalization of the quadratic boson Hamiltonian, \href{https://doi.org/10.1016/0378-4371(78)90160-7}{Physica A \textbf{93}, 327 (1978)}.
 
 \bibitem{HolsteinPrimakoff1940} T. Holstein and H. Primakoff, Field dependence of the intrinsic domain magnetization of a ferromagnet, \href{https://doi.org/10.1103/PhysRev.58.1098}{Phys. Rev. \textbf{58}, 1098 (1940)}.
+
+\bibitem{Wannier1950} G. H. Wannier, Antiferromagnetism. The triangular Ising net, \href{https://doi.org/10.1103/PhysRev.79.357}{Phys. Rev. \textbf{79}, 357 (1950)}.
+
+\bibitem{BloteHilhorst1982} H. W. J. Bl\"ote and H. J. Hilhorst, Roughening transitions and the zero-temperature triangular Ising antiferromagnet, J. Phys. A: Math. Gen. \textbf{15}, L631 (1982).
+
+\bibitem{Kaburagi1978} M. Kaburagi and J. Kanamori, Ground state structure of triangular lattice gas model with up to 3rd neighbor interactions, J. Phys. Soc. Jpn. \textbf{44}, 718 (1978).
+
+\bibitem{Jin2021} C. Jin, Z. Tao, T. Li, Y. Xu, Y. Tang, J. Zhu, S. Liu, K. Watanabe, T. Taniguchi, J. C. Hone, L. Fu, J. Shan, and K. F. Mak, Stripe phases in WSe$_2$/WS$_2$ moir\'e superlattices, \href{https://doi.org/10.1038/s41563-021-00959-8}{Nat. Mater. \textbf{20}, 940 (2021)}.
 
 \bibitem{DataRepo} S. Yoo \textit{et al.}, code and data for this article (2026), \url{https://github.com/cywon-commits/lozenge-xxz-tiling}.
 
