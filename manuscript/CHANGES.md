@@ -20,3 +20,8 @@
 - Appendix D (mapping) with Fig. 7 (figures/figS_mapping.pdf); data/stage7/classical_selection.json.
 - New references: Wannier 1950, Blöte–Hilhorst 1982, Kaburagi–Kanamori 1978 (original not read; cited only as the model), Jin et al. 2021 (Fig. S11 compared directly).
 - Order of references in the list is not yet the order of first citation; fix at R0.
+
+## v0.4 (2026-12-03) — A8 (hard-axis field, Delta = 0.93, 0.90)
+- Sec. V.A: 3/5 window 0.015(1) J at Delta = 0.93 (tilted, no plateau), closed at Delta = 0.90 (triple point within error); square -> dice below.
+- Fig. 2: rows Delta = 0.93, 0.90 added; start-field fit now 0.036 + 0.92 sqrt|x| through |x| = 0.10.
+- Sec. VI range of validity: the open question replaced by the result and by the limits of the first-order rotor at |x| >= 0.07.

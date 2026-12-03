@@ -353,13 +353,17 @@ The hull of the QMC energies of twelve crystals keeps the dilute crystals (1/11 
 For $\Delta<1$ the field is along the hard axis.
 Already at $\Delta=0.99$ the dilute crystals are squeezed into a narrow, nearly degenerate window.
 For $\Delta\le0.97$ the square tiling passes directly to the 3/5 crystal.
+The 3/5 window itself narrows, from $0.104J$ at $\Delta=0.99$ to $0.046J$ at $0.95$ and $0.015(1)J$ at $0.93$.
+At $\Delta=0.93$ the crystal is already tilted inside its window ($m/\mL=0.97$--$0.98$), so the 3/5 phase survives there without a plateau.
+At $\Delta=0.90$ the window has closed: square and dice cross at $h=0.325J$, and at that field the 3/5 energy equals theirs within the error, $-0.2(7.8)\times10^{-5}J$ per site.
+Below $\Delta\approx0.90$ the square tiling therefore passes directly to dice.
 The first field that leaves the square state grows as $\sqrt{|x|}$ for the hard-axis field, as predicted in Sec.~\ref{sec:hard}, while it stays near $0.03$--$0.05J$ for the easy-axis field [Fig.~\ref{fig:sequence}(b)].
 
 \begin{figure*}[t]
 \includegraphics[width=0.92\textwidth]{fig2_field_direction_sequence.pdf}
 \caption{A field along the easy axis keeps the staircase, and a field along the hard axis removes its dilute steps.
-(a) Lowest structure versus $h\parallel z$ (QMC). $\Delta>1$: lower hull of $e_0=E+h|m|$ for twelve crystals ($N=576$--$1296$, $\beta=24$, $36$); hatched, the 1/2 crystal at $\Delta=1.25$, whose hull membership is uncertain. $\Delta=1$: Ref.~\cite{PaperI}. $\Delta<1$: energy crossings of seven crystals ($N=384$--$1296$, $\beta=48$, $96$).
-(b) First field leaving the square state. Circles, hard-axis field ($\Delta\le1$), with the fit $0.035+0.93\sqrt{|x|}$; triangles, easy-axis field ($\Delta>1$).}
+(a) Lowest structure versus $h\parallel z$ (QMC). At $\Delta=0.93$ the 3/5 crystal is tilted and has no plateau; at $\Delta=0.90$ the three structures meet at one field within the error. $\Delta>1$: lower hull of $e_0=E+h|m|$ for twelve crystals ($N=576$--$1296$, $\beta=24$, $36$); hatched, the 1/2 crystal at $\Delta=1.25$, whose hull membership is uncertain. $\Delta=1$: Ref.~\cite{PaperI}. $\Delta<1$: energy crossings of seven crystals ($N=384$--$1296$, $\beta=48$, $96$).
+(b) First field leaving the square state. Circles, hard-axis field ($\Delta\le1$), with the fit $0.036+0.92\sqrt{|x|}$; triangles, easy-axis field ($\Delta>1$).}
 \label{fig:sequence}
 \end{figure*}
 
@@ -535,7 +539,7 @@ Two unrelated mechanisms, quantum zero-point energy with a Zeeman field here and
 The rotor is first order in $x$.
 QMC confirms it to $|x|=0.10$ for the thresholds, including the 3/5 crystal close to its $x_c$, and to $|x|=0.05$ for the linear step shifts; beyond that $\epar$ leaves its linear regime.
 The hull for all tilings rests on LSWT at intermediate $\Delta$; QMC confirms it for twelve crystals with $\Delta\le1.25$, and Eq.~\eqref{eq:ising} fixes it exactly for $\Delta\to\infty$.
-For a field along the hard axis our QMC stops at $\Delta=0.95$, where the 3/5 window has narrowed to $0.046J$; whether the 3/5 phase survives at smaller $\Delta$ as a tilted state without a plateau, as the rotor suggests, is open.
+For a field along the hard axis the rotor gives the thresholds and the crossings to within $0.01J$ for $\Delta\ge0.95$, but at $\Delta=0.93$ and $0.90$ it overestimates the tilt of the 3/5 crystal and the width of its window ($0.037J$ predicted at both, $0.015J$ and zero measured), so the end of the 3/5 phase near $\Delta\approx0.90$ is a numerical result outside the first-order theory. The window at $\Delta=0.93$ widens from $0.015J$ to $0.020J$ between $\beta=48$ and $96$, and the end point at $T=0$ may lie slightly below $0.90$.
 We computed only $\theta_h=0$ and $90^\circ$; at general angles Table~\ref{tab:symmetry} implies crossovers rather than transitions, and a crystal responds isotropically once $h\gg2|x|K/m$.
 We used the square-tiling value of $\chi$ for all crystals; the agreement of the thresholds within about 10\% indicates that the crystal dependence of $\chi$ is weak on this scale.
 The equal amplitude $C$ of the quasi-plateau deficit in two crystals is an observation we cannot yet explain; spin waves predict amplitudes that differ by a factor of two.
@@ -615,7 +619,7 @@ In the quasi-plateau runs the integrated autocorrelation time of $m$ was 1--2 sw
 \begin{tabular}{llll}
 Geometry & $\Delta$ & $N$ & $\beta J$ \\
 \hline
-$\mathbf{h}\parallel z$, hard axis & 0.95--0.99 & 384--1296 & 48, 96 \\
+$\mathbf{h}\parallel z$, hard axis & 0.90--0.99 & 384--1296 & 48, 96 \\
 $\mathbf{h}\parallel z$, easy axis & 1.02--1.25 & 576--1296 & 24, 36 \\
 $\mathbf{h}\perp z$, hard plane & 1.02--1.10 & 500, 576 & 48, 96 \\
 $\mathbf{h}\perp z$, easy plane & 0.70--0.97 & 320--1089 & 24--96 \\

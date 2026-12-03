@@ -115,7 +115,7 @@ def hull_steps_A2():
         for p in pts:
             while len(H) >= 2 and (H[-1][1] - H[-2][1]) * (p[0] - H[-2][0]) >= (p[1] - H[-2][1]) * (H[-1][0] - H[-2][0]): H.pop()
             H.append(p)
-        hs = [0.0] + [(H[i + 1][1] - H[i][1]) / (H[i + 1][0] - H[i][0]) for i in range(len(H) - 1)] + [0.33]
+        hs = [0.0] + [(H[i + 1][1] - H[i][1]) / (H[i + 1][0] - H[i][0]) for i in range(len(H) - 1)] + [0.36]
         out[D] = [(hs[i], hs[i + 1], H[i][2]) for i in range(len(H))]
     return out
 
@@ -130,10 +130,12 @@ def fig2():
     rows = [(D, A2[D]) for D in sorted(A2, reverse=True)]
     # Delta = 1: reference QMC path (paper I); Delta < 1: A1 tables in docs/STATUS_KO.md
     rows += [(1.0, [(0, 0.031, 'square'), (0.031, 0.119, '1/11'), (0.119, 0.132, '1/9'), (0.132, 0.151, '1/4'), (0.151, 0.173, '1/3'),
-                    (0.173, 0.268, '3/5'), (0.268, 0.33, 'dice')]),
-             (0.99, [(0, 0.132, 'square'), (0.132, 0.161, '1/11'), (0.161, 0.265, '3/5'), (0.265, 0.33, 'dice')]),
-             (0.97, [(0, 0.200, 'square'), (0.200, 0.2745, '3/5'), (0.2745, 0.33, 'dice')]),
-             (0.95, [(0, 0.237, 'square'), (0.237, 0.283, '3/5'), (0.283, 0.33, 'dice')])]
+                    (0.173, 0.268, '3/5'), (0.268, 0.36, 'dice')]),
+             (0.99, [(0, 0.132, 'square'), (0.132, 0.161, '1/11'), (0.161, 0.265, '3/5'), (0.265, 0.36, 'dice')]),
+             (0.97, [(0, 0.200, 'square'), (0.200, 0.2745, '3/5'), (0.2745, 0.36, 'dice')]),
+             (0.95, [(0, 0.237, 'square'), (0.237, 0.283, '3/5'), (0.283, 0.36, 'dice')]),
+             (0.93, [(0, 0.2772, 'square'), (0.2772, 0.2923, '3/5'), (0.2923, 0.36, 'dice')]),      # A8 (3/5 tilted, no plateau)
+             (0.90, [(0, 0.3252, 'square'), (0.3252, 0.36, 'dice')])]                               # A8 (triple point within error)
     fig, axs = plt.subplots(1, 2, figsize=(W2, 2.9), gridspec_kw=dict(width_ratios=[2.2, 1], wspace=0.22))
     ax = axs[0]
     for i, (D, segs) in enumerate(rows):
@@ -144,13 +146,13 @@ def fig2():
                     hatch='////' if g == 'unc' else None, edgecolor='white' if g == 'unc' else None)
             lab = {'square': 'square', '3/5': '3/5', 'dice': 'dice', '1/3': '1/3'}.get(g, '')
             if g == 'unc': lab = n
-            if lab and b - a > 0.018: ax.text((a + b) / 2, y, lab, ha='center', va='center', fontsize=6.2, color='white' if g in ('square', 'dice') else INK)
+            if lab and b - a > (0.035 if g == 'square' else 0.014): ax.text((a + b) / 2, y, lab, ha='center', va='center', fontsize=6.2, color='white' if g in ('square', 'dice') else INK)
         ax.text(-0.004, y, f'{D:g}', ha='right', va='center', fontsize=7, color=INK)
     ax.text(-0.004, 0.75, 'Δ', ha='right', va='center', fontsize=7.5, color=INK)
-    for y0, y1, t in ((-3.3, 0.3, 'easy axis'), (-7.8, -5.15, 'easy plane')):
+    for y0, y1, t in ((-3.3, 0.3, 'easy axis'), (-9.8, -5.15, 'easy plane')):
         ax.plot([-0.027, -0.027], [y0, y1], '-', color=INK2, lw=0.7, clip_on=False)
         ax.text(-0.031, (y0 + y1) / 2, t, rotation=90, ha='right', va='center', fontsize=6.8, color=INK, clip_on=False)
-    ax.set_yticks([]); ax.set_xlim(0, 0.33); ax.set_ylim(-8.0, 0.9); ax.set_xlabel('h (J),  h ∥ z')
+    ax.set_yticks([]); ax.set_xlim(0, 0.36); ax.set_ylim(-10.0, 0.9); ax.set_xlabel('h (J),  h ∥ z')
     for sp in ('left',): ax.spines[sp].set_visible(False)
     ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=COL['dilute'], alpha=0.6, label='dilute (m < 1/3)'),
                        plt.Rectangle((0, 0), 1, 1, fc=COL['unc'], hatch='////', ec='white', label='hull vertex uncertain')],
@@ -158,16 +160,16 @@ def fig2():
     tag(ax, '(a)')
     ax = axs[1]
     # first field leaving the square state
-    sx_p = np.sqrt([0, 0.01, 0.03, 0.05]); h_p = np.array([0.031, 0.134, 0.200, 0.237])
+    sx_p = np.sqrt([0, 0.01, 0.03, 0.05, 0.07, 0.10]); h_p = np.array([0.031, 0.134, 0.200, 0.237, 0.2772, 0.3252])
     first = {D: A2[D][0][1] for D in A2}
     sx_a = np.sqrt([D - 1 for D in sorted(first)]); h_a = np.array([first[D] for D in sorted(first)])
     p = np.polyfit(sx_p, h_p, 1); t = np.linspace(0, 0.52, 50)
-    ax.plot(t[t < 0.25], np.polyval(p, t[t < 0.25]), '-', color=C1, lw=0.9)
+    ax.plot(t[t < 0.34], np.polyval(p, t[t < 0.34]), '-', color=C1, lw=0.9)
     ax.plot(sx_p, h_p, 'o', color=C1, ms=4.5, mec='white', mew=0.5, label='Δ ≤ 1 (h ∥ hard axis)')
     ax.plot(sx_a, h_a, 'v', color=C2, ms=5, mec='white', mew=0.5, label='Δ > 1 (h ∥ easy axis)')
-    ax.text(0.03, 0.262, f'{p[1]:.3f} + {p[0]:.2f}√|x|', fontsize=6.8, color=C1)
-    ax.set_xlabel('√|x|'); ax.set_ylabel('first field leaving square (J)'); ax.set_xlim(0, 0.52); ax.set_ylim(0, 0.29)
-    ax.legend(loc='center right', bbox_to_anchor=(1.02, 0.42), fontsize=6.5)
+    ax.text(0.03, 0.33, f'{p[1]:.3f} + {p[0]:.2f}√|x|', fontsize=6.8, color=C1)
+    ax.set_xlabel('√|x|'); ax.set_ylabel('first field leaving square (J)'); ax.set_xlim(0, 0.52); ax.set_ylim(0, 0.36)
+    ax.legend(loc='center right', bbox_to_anchor=(1.02, 0.30), fontsize=6.5)
     tag(ax, '(b)')
     fig.subplots_adjust(left=0.1)
     save(fig, 'fig2_field_direction_sequence')
