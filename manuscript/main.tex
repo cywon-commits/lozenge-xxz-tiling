@@ -404,10 +404,23 @@ The field does not enter the energy denominators because the exchange conserves 
 The staircase is therefore fixed in the variable $\Delta h$, and all step fields scale as $1/\Delta$.
 Table~\ref{tab:ising} lists the hull of Eq.~\eqref{eq:ising} over the same set of tilings.
 The skeleton is unchanged: square has the largest $A_T=1/3$, the 3/5 crystal ($A_T=11/35$) holds the window $0.119\le\Delta h\le0.214$, and dice ($A_T=2/7$) follows.
-The QMC values of $\Delta h$ for the 3/5$\to$dice step, $0.268$ at $\Delta=1$ and $0.243$ at $\Delta=1.25$, approach the limit $0.214$ from above.
+QMC connects the two ends (Fig.~\ref{fig:ising}).
+For $\Delta=1.5$ to $6$ we started the simulations from the N\'eel state of each tiling, because a random start freezes into Ising domain walls, and obtained the energies by integrating the exchange energy $e_{xy}$ over $\lambda=1/\Delta$, $e/\Delta=-\tfrac12+\int_0^{\lambda}e_{xy}\,d\lambda'$, which has a much smaller variance than the total energy.
+The scaled exchange energy $-\Delta e_{xy}$ extrapolates to the exact $A_T$ within $2.2\times10^{-4}$ for all twelve crystals [Fig.~\ref{fig:ising}(b)].
+The scaled field of the 3/5$\to$dice step decreases monotonically, $\Delta h=0.268$, $0.240$, $0.230$, $0.222$, $0.216$, and $0.215$ at $\Delta=1$, $1.25$, $1.5$, $2$, $4$, and $6$, toward the limit $0.214$, and that of the 1/3$\to$3/5 step reaches $0.119$ at $\Delta=6$.
+The 3/5 crystal is a hull vertex at every $\Delta$, and its window stays at $\Delta\,\delta h=0.093$--$0.096$.
+The dilute steps collect at the two degenerate fields of the limit, and the shallow 1/2 and 2/3 vertices seen at intermediate $\Delta$ disappear by $\Delta=6$.
 In LSWT the product $\Delta h$ of the same step converges to $0.127$ at $\Delta=4$; LSWT underestimates the step fields at all $\Delta$ but gives the same order of tilings.
 Because $A_T$ is a sum over bonds of a function of the two coordinations, mixtures of two crystals lie exactly on the chord between them at this order.
 This explains the degenerate group of dilute crystals at a single field and the vanishing depth of the 1/3--3/5 mixtures found above.
+
+\begin{figure*}[t]
+\includegraphics[width=0.92\textwidth]{fig_ising_approach.pdf}
+\caption{For a field along the easy axis the staircase converges to the exact Ising-limit hull in the scaled field $\Delta h$.
+(a) Lowest structure versus $\Delta h$ from QMC ($\Delta=1$: Ref.~\cite{PaperI}; $\Delta\ge1.25$: energies from the integrated exchange energy, twelve crystals) and from Eq.~\eqref{eq:ising} ($\Delta=\infty$, all tilings). Dotted lines mark the exact limits of the 3/5 window.
+(b) Scaled exchange energy $-\Delta e_{xy}$ versus $1/\Delta^2$ for $\Delta=1.5$--$6$; lines, fits $A_T+c_2/\Delta^2+c_4/\Delta^4$ with $A_T$ fixed to the exact value (open symbols).}
+\label{fig:ising}
+\end{figure*}
 The 3/5 plateau thus never disappears for a field along the easy axis; its width decreases as $0.095J^2/\Delta$ in absolute terms and stays a fixed fraction of the staircase.
 
 \begin{table}[t]
@@ -538,7 +551,7 @@ Two unrelated mechanisms, quantum zero-point energy with a Zeeman field here and
 \paragraph*{Range of validity.}
 The rotor is first order in $x$.
 QMC confirms it to $|x|=0.10$ for the thresholds, including the 3/5 crystal close to its $x_c$, and to $|x|=0.05$ for the linear step shifts; beyond that $\epar$ leaves its linear regime.
-The hull for all tilings rests on LSWT at intermediate $\Delta$; QMC confirms it for twelve crystals with $\Delta\le1.25$, and Eq.~\eqref{eq:ising} fixes it exactly for $\Delta\to\infty$.
+The hull for all tilings rests on LSWT at intermediate $\Delta$; QMC confirms it for twelve crystals with $1\le\Delta\le6$, and Eq.~\eqref{eq:ising} fixes it exactly for $\Delta\to\infty$.
 For a field along the hard axis the rotor gives the thresholds and the crossings to within $0.01J$ for $\Delta\ge0.95$, but at $\Delta=0.93$ and $0.90$ it overestimates the tilt of the 3/5 crystal and the width of its window ($0.037J$ predicted at both, $0.015J$ and zero measured), so the end of the 3/5 phase near $\Delta\approx0.90$ is a numerical result outside the first-order theory. The window at $\Delta=0.93$ widens from $0.015J$ to $0.020J$ between $\beta=48$ and $96$, and the end point at $T=0$ may lie slightly below $0.90$.
 We computed only $\theta_h=0$ and $90^\circ$; at general angles Table~\ref{tab:symmetry} implies crossovers rather than transitions, and a crystal responds isotropically once $h\gg2|x|K/m$.
 We used the square-tiling value of $\chi$ for all crystals; the agreement of the thresholds within about 10\% indicates that the crystal dependence of $\chi$ is weak on this scale.
@@ -550,6 +563,7 @@ The equal amplitude $C$ of the quasi-plateau deficit in two crystals is an obser
 The quantum-selected staircase of lozenge tilings survives exchange anisotropy, and the field direction relative to the anisotropy axis decides how.
 A first-order splitting of the Lieb multiplets, set by the difference $K$ between transverse and longitudinal bond correlations, reduces the problem to a rotor with two numbers per crystal.
 For a field along the easy direction the plateaus persist and their steps move by $x\Delta e_d/\Delta m$.
+For a field along the easy axis the 3/5 plateau persists up to the Ising limit, where the staircase is fixed in the scaled field $\Delta h$ by a local function of the coordinations; for a field along the hard axis the 3/5 phase ends near $\Delta\approx0.90$.
 For a field along a hard direction each plateau opens only above $\hmin$, which grows as $|x|K/m$ and is corrected by the transverse susceptibility near the closing of the window.
 The dilute crystals disappear first.
 For a field perpendicular to the anisotropy axis the plateaus become quasi-plateaus whose deficit comes from zero-point magnon pairs.
@@ -613,14 +627,14 @@ Thresholds $\hmin$ are defined by $m=0.99\,\mL$ and extrapolated linearly in $T$
 In the quasi-plateau runs the integrated autocorrelation time of $m$ was 1--2 sweeps.
 
 \begin{table}[t]
-\caption{QMC data sets. All runs used 5000 thermalization and 20000--30000 measurement sweeps.}
+\caption{QMC data sets. All runs used 3000--5000 thermalization and 20000--30000 measurement sweeps.}
 \label{tab:runs}
 \begin{ruledtabular}
 \begin{tabular}{llll}
 Geometry & $\Delta$ & $N$ & $\beta J$ \\
 \hline
 $\mathbf{h}\parallel z$, hard axis & 0.90--0.99 & 384--1296 & 48, 96 \\
-$\mathbf{h}\parallel z$, easy axis & 1.02--1.25 & 576--1296 & 24, 36 \\
+$\mathbf{h}\parallel z$, easy axis & 1.02--6 & 576--1296 & 16--36 \\
 $\mathbf{h}\perp z$, hard plane & 1.02--1.10 & 500, 576 & 48, 96 \\
 $\mathbf{h}\perp z$, easy plane & 0.70--0.97 & 320--1089 & 24--96 \\
 \end{tabular}

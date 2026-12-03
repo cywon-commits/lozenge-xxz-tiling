@@ -25,3 +25,9 @@
 - Sec. V.A: 3/5 window 0.015(1) J at Delta = 0.93 (tilted, no plateau), closed at Delta = 0.90 (triple point within error); square -> dice below.
 - Fig. 2: rows Delta = 0.93, 0.90 added; start-field fit now 0.036 + 0.92 sqrt|x| through |x| = 0.10.
 - Sec. VI range of validity: the open question replaced by the result and by the limits of the first-order rotor at |x| >= 0.07.
+
+## v0.5 (2026-12-03) — A9 (approach to the Ising limit)
+- Sec. V.A: QMC for Delta = 1.5–6 (Neel start, energies from integrated exchange energy); -Delta e_xy -> A_T within 2.2e-4 for 12 crystals;
+  Delta*h of 3/5->dice 0.268 -> 0.215 (limit 0.214), 1/3->3/5 -> 0.119; 3/5 window x Delta = 0.093–0.096.
+- New figure fig_ising_approach (Fig. 5 in the text; later figures shift by one). Table of runs and Sec. VI/VII updated.
+- Abstract not changed yet (A8 and the Ising limit are in the conclusion only).

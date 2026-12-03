@@ -290,5 +290,51 @@ def fig5():
     save(fig, 'fig6_quasi_plateau_deficit')
 
 
+# ---------------------------------------------------------------- Ising-limit approach (A9)
+def fig_ising():
+    """Easy-axis field: the staircase in the scaled field Delta*h converges to the exact Ising-limit hull (A9 + A2; Delta = 1 from paper I)."""
+    S = json.load(open(os.path.join(D4, 'a9_summary.json'))); I = json.load(open(os.path.join(ROOT, 'data/stage7/ising_limit.json')))['par']
+    COL = {'square': C1, 'dilute': C3, '1/3': C4, '3/5': C2, 'dice': C7, 'other': '#bdbdbd'}
+    def group(n): return n if n in COL else ('other' if n in ('1/2', '2/3') else 'dilute')
+    XM = 0.30
+    def segs(steps):
+        out = []; lo = 0.0
+        for a_, b_, h in steps: out.append((lo, h, a_)); lo = h
+        out.append((lo, XM, steps[-1][1])); return out
+    rows = [('1', [(0, 0.031, 'square'), (0.031, 0.119, '1/11'), (0.119, 0.132, '1/9'), (0.132, 0.151, '1/4'), (0.151, 0.173, '1/3'), (0.173, 0.268, '3/5'), (0.268, XM, 'dice')])]
+    for D in ('1.25', '1.5', '2.0', '3.0', '4.0', '6.0'): rows.append((f'{float(D):g}', segs(S['steps'][D]['integrated'])))
+    v = I['vertices']; st = I['steps_Delta_h']; lab = [x['label'] for x in v]
+    rows.append(('∞', [(0 if k == 0 else st[k - 1], st[k] if k < len(st) else XM, lab[k].rstrip('*')) for k in range(len(v))]))
+    fig, axs = plt.subplots(1, 2, figsize=(W2, 2.9), gridspec_kw=dict(width_ratios=[2.0, 1], wspace=0.30))
+    ax = axs[0]
+    for i, (D, sg) in enumerate(rows):
+        y = -i - (0.35 if D == '∞' else 0)
+        for a_, b_, n in sg:
+            if b_ - a_ < 1e-6: continue
+            g = group(n); w = b_ - a_
+            ax.barh(y, max(w - 0.0012, 0.0006), left=a_ + 0.0006, height=0.66, color=COL[g], alpha=0.85 if g != 'dilute' else 0.6, lw=0)
+            t = {'square': 'square', '1/3': '1/3', '3/5': '3/5', 'dice': 'dice'}.get(g, n if g == 'other' else '')
+            if t and w > (0.03 if g == 'square' else 0.015): ax.text((a_ + b_) / 2, y, t, ha='center', va='center', fontsize=6.2, color='white' if g in ('square', 'dice') else INK)
+        ax.text(-0.004, y, D, ha='right', va='center', fontsize=7, color=INK)
+    ax.text(-0.004, 0.75, 'Δ', ha='right', va='center', fontsize=7.5, color=INK)
+    ax.text(XM + 0.004, -7.35, 'exact', ha='left', va='center', fontsize=6.5, color=INK2); ax.text(XM + 0.004, 0, 'Ref.', ha='left', va='center', fontsize=6.5, color=INK2)
+    for x in (0.119, 0.214): ax.plot([x, x], [-7.8, 0.45], ':', color=INK, lw=0.6, zorder=2.5)
+    ax.set_yticks([]); ax.set_xlim(0, XM); ax.set_ylim(-7.9, 0.9); ax.set_xlabel('Δ·h  (J²),  h ∥ z (easy axis)'); ax.spines['left'].set_visible(False)
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=COL['dilute'], alpha=0.6, label='dilute (m < 1/3)'), plt.Rectangle((0, 0), 1, 1, color=COL['other'], label='1/2, 2/3')],
+              loc='upper center', bbox_to_anchor=(0.5, 1.13), ncol=2, fontsize=6.5)
+    tag(ax, '(a)')
+    ax = axs[1]; t = np.linspace(0, 0.47, 100)
+    for n, c, mk in (('square', C1, 'o'), ('1/3', C4, 'v'), ('3/5', C2, 's'), ('dice', C7, 'D')):
+        d = S['structures'][n]; lam = np.array(d['lam']); a_ = np.array(d['a']); e = np.array(d['a_err']); w = lam <= 1 / 1.5 + 1e-9
+        ax.errorbar(lam[w] ** 2, a_[w], e[w], fmt=mk, color=c, ms=3.6, mec='white', mew=0.4, elinewidth=0.6, capsize=0, zorder=3)
+        ax.plot(t, d['A_exact'] + d['c2'] * t + d['c4'] * t ** 2, '-', color=c, lw=0.9)
+        ax.plot(0, d['A_exact'], marker=mk, mfc='none', mec=c, ms=6, mew=1.0, zorder=4, clip_on=False)
+        ax.text(0.48, d['A_exact'] + d['c2'] * 0.46 + d['c4'] * 0.46 ** 2, n, color=INK, fontsize=6.5, va='center')
+    ax.set_xlim(0, 0.56); ax.set_xlabel('1/Δ²'); ax.set_ylabel(r'$-\Delta\,e_{xy}$  (J²)')
+    ax.text(0.03, 0.03, 'open: exact $A_T$', transform=ax.transAxes, fontsize=6.5, color=INK2)
+    tag(ax, '(b)')
+    save(fig, 'fig_ising_approach')
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); fig3(); fig4(); fig5()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig_ising()
