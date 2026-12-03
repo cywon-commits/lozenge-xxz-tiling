@@ -31,3 +31,6 @@
   Delta*h of 3/5->dice 0.268 -> 0.215 (limit 0.214), 1/3->3/5 -> 0.119; 3/5 window x Delta = 0.093–0.096.
 - New figure fig_ising_approach (Fig. 5 in the text; later figures shift by one). Table of runs and Sec. VI/VII updated.
 - Abstract not changed yet (A8 and the Ising limit are in the conclusion only).
+
+## v0.6 (2026-12-03) — abstract
+- Abstract: quasi-plateau sentence shortened; new sentence on the easy-axis (Ising limit) versus hard-axis (Delta ~ 0.90) fate of the 3/5 plateau.
