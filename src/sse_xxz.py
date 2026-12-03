@@ -116,14 +116,16 @@ def tau_int(x, c=6.0):
         if W >= c * tau: break
     return float(max(tau, 0.5))
 
-def run(bonds, N, beta, Delta=1.0, h=0.0, ntherm=500, nmeas=3000, seed_=0, nbins=20, eps=EPS, adapt=True, loop_div=10):
+def run(bonds, N, beta, Delta=1.0, h=0.0, ntherm=500, nmeas=3000, seed_=0, nbins=20, eps=EPS, adapt=True, loop_div=10, spin0=None):
     """returns dict of (mean, error) per site: E (incl. Zeeman), Exy, Ezz, Ezz_from_E (= E - Exy - Zeeman, divided by Delta), m, |m|,
     plus diagnostics: nl (loops per sweep), visits (vertices visited per sweep / 2n), tau_E, tau_m (integrated autocorrelation
     times in sweeps), block (sweeps per block), sec_per_sweep, E_halves / m_halves (first / second half of the measurement).
     adapt=True: during thermalisation nl is tuned so that one sweep visits ~2n vertices (n = number of operators), then frozen.
     adapt=False: the old rule nl = max(10, 2n/loop_div).
     h = 0: a global spin flip (exact, weight-preserving) is attempted with probability 1/2 after every sweep, because tunnelling
-    between the +M and -M sectors of a ferrimagnet is otherwise exponentially slow at Delta > 1."""
+    between the +M and -M sectors of a ferrimagnet is otherwise exponentially slow at Delta > 1.
+    spin0: optional initial configuration (+1/-1 per site), e.g. the Neel state of the tiling. Needed for Delta >~ 2, where a random
+    start freezes into Ising domain walls (tau ~ 10^3 sweeps); default None = random start (all earlier data)."""
     import time
     b = np.ascontiguousarray(bonds, dtype=np.int64); nb = len(b)
     z = np.bincount(b.ravel(), minlength=N).astype(float)
@@ -131,6 +133,7 @@ def run(bonds, N, beta, Delta=1.0, h=0.0, ntherm=500, nmeas=3000, seed_=0, nbins
     Cb = 0.25 * Delta + 0.5 * (hb[:, 0] + hb[:, 1]) + eps
     np.random.seed(seed_); seed(seed_)
     spin = np.where(np.random.random(N) < 0.5, 1, -1).astype(np.int64)
+    if spin0 is not None: spin = np.ascontiguousarray(spin0, dtype=np.int64).copy()
     ops = np.full(max(40, int(beta * nb * 0.3)), -1, np.int64); n = 0; nl = 10
     acc_n = 0; acc_v = 0; acc_k = 0; acc_L = 0
     zflip = (h == 0.0)                                       # h = 0: global spin flip is an exact update (weights invariant)
